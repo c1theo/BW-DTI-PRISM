@@ -1,0 +1,4917 @@
+{
+  "benchmark": "Official Harvard/Stanford TDC Drug-Target Interaction (DTI) Binding Affinity Suite (DAVIS + KIBA + BindingDB_Kd, Cold-Drug & Cold-Target, 5 Seeds)",
+  "method": "BW-DTI-PRISM",
+  "license_compliance": {
+    "all_permissive_weights": true,
+    "zero_tabpfn_v25": true,
+    "models": {
+      "RDKit 2D/3D ETKDGv3 + Spectral Laplacian": "BSD-3",
+      "ChemBERTa-77M-MTR/MLM/zinc": "MIT",
+      "ibm/MoLFormer-XL-both-10pct": "Apache-2.0",
+      "Meta AI ESM-2 (esm2_t12_35M + esm2_t30_150M)": "MIT",
+      "KronRLS": "MIT",
+      "DeepDTA_1DCNN": "MIT",
+      "DrugTarget_ResMLP": "MIT",
+      "TabICL-v2": "BSD-3",
+      "CatBoost": "Apache-2.0",
+      "LightGBM": "MIT",
+      "XGBoost": "Apache-2.0"
+    }
+  },
+  "hardware": "Local NVIDIA GeForce RTX 4060 Laptop GPU",
+  "runtime_minutes": 193.98,
+  "n_datasets": 3,
+  "n_tracks": 6,
+  "n_unique_smiles": 18531,
+  "n_unique_targets": 1558,
+  "etkdgv3_3d_success_pct": 89.57,
+  "hostile_test_corruption_drift": 0.0,
+  "dataset_pins": {
+    "DAVIS": {
+      "tdc_name": "DAVIS",
+      "source_loader": "deepdta_davis",
+      "y_unit": "pKd",
+      "log_converted": true,
+      "n_pairs": 25772,
+      "n_unique_drugs": 68,
+      "n_unique_scaffolds": 68,
+      "n_unique_targets": 379,
+      "y_mean": 5.396,
+      "y_std": 0.8071,
+      "raw_files": {
+        "davis_ligands_can.txt": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/ligands_can.txt",
+          "bytes": 5306,
+          "sha256": "141094d99510a52091d2ea1b05be7c1f66b2c5fcaeeeb261eaf4cbf2128bde6d"
+        },
+        "davis_proteins.txt": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/proteins.txt",
+          "bytes": 355211,
+          "sha256": "187cedeee10cd3b58af915a2861a5ed0c4ff42a2d728f4dea5e0b47e3d75b291"
+        },
+        "davis_Y.pkl": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/Y",
+          "bytes": 240605,
+          "sha256": "9855c4f234ec6dd18295b0e0cd6ee54214cafa908c6eb1d447b47d454fc0294a"
+        }
+      },
+      "clean_csv": {
+        "file": "davis_clean.csv",
+        "bytes": 22244593,
+        "sha256": "448220a70211d422dfab03405ec165bae1a367b3ae3033ecaa8598e6769423d0"
+      },
+      "splits_npz": {
+        "file": "davis_splits.npz",
+        "bytes": 610464,
+        "sha256": "db948c65c166811068aa236fcf8549d96f559eb85b6888391813bee30959f833"
+      }
+    },
+    "KIBA": {
+      "tdc_name": "KIBA",
+      "source_loader": "deepdta_kiba",
+      "y_unit": "KIBA",
+      "log_converted": false,
+      "n_pairs": 117657,
+      "n_unique_drugs": 2068,
+      "n_unique_scaffolds": 1201,
+      "n_unique_targets": 229,
+      "y_mean": 11.7214,
+      "y_std": 0.8344,
+      "raw_files": {
+        "kiba_ligands_can.txt": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/ligands_can.txt",
+          "bytes": 165908,
+          "sha256": "a95797abaf31b17bd2471dbf3e3476f588d5a79797903cc156528f66e55c963b"
+        },
+        "kiba_proteins.txt": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/proteins.txt",
+          "bytes": 170137,
+          "sha256": "2ba9dbc2959d88b0740aaf28828c4c611c2dbd1c2019547eb2ec1c3daa192604"
+        },
+        "kiba_Y.pkl": {
+          "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/Y",
+          "bytes": 3867510,
+          "sha256": "53857b84218ba3d60293c70ab79e2abd83d615d06218c73c150f6dfb4c7134a6"
+        }
+      },
+      "clean_csv": {
+        "file": "kiba_clean.csv",
+        "bytes": 97744882,
+        "sha256": "84844c131b58370ac530659fd8300d099368466b961d50ba2dd0e38dd6c52acb"
+      },
+      "splits_npz": {
+        "file": "kiba_splits.npz",
+        "bytes": 3108856,
+        "sha256": "bd1ba18582b16d425d14297a495a60bf490efb4cfbcd55dca5ac3542f9a8c92d"
+      }
+    },
+    "BindingDB_Kd": {
+      "tdc_name": "BindingDB_Kd",
+      "source_loader": "hf_bindingdb_kd",
+      "y_unit": "pKd",
+      "log_converted": true,
+      "n_pairs": 33162,
+      "n_unique_drugs": 16472,
+      "n_unique_scaffolds": 7660,
+      "n_unique_targets": 1500,
+      "y_mean": 6.6978,
+      "y_std": 1.5847,
+      "raw_files": {
+        "bindingdb_kd.csv": {
+          "source": "https://huggingface.co/datasets/amirhallaji/bindingdb_kd/resolve/main/bindingdb_kd.csv",
+          "bytes": 45199824,
+          "sha256": "3483bb21f0577a4c88dac4a27c8fd9306794b15630bc93a5a3c5975bc2176573"
+        }
+      },
+      "clean_csv": {
+        "file": "bindingdb_kd_clean.csv",
+        "bytes": 25735014,
+        "sha256": "5a39960010b826d524f5e7d2a456cbc4c9fcee279aff492ef2817305f742e642"
+      },
+      "splits_npz": {
+        "file": "bindingdb_kd_splits.npz",
+        "bytes": 821183,
+        "sha256": "da805dedfcbec5be494d6ece526bd4f295c1dba25ed0fc27f05745a76ad11c79"
+      }
+    }
+  },
+  "replay_archive": {
+    "filename": "dti_oof_replay.npz",
+    "bytes": 15054716,
+    "sha256": "e517531aa456a2e8a961b71b623c7a657f351ad5c38e79815775690d14f5553e"
+  },
+  "aggregate_6track_mean_ci": {
+    "KronRLS": 0.6224,
+    "DeepDTA_1DCNN": 0.7245,
+    "RandomForest": 0.7112,
+    "LightGBM": 0.7269,
+    "CatBoost": 0.7232,
+    "XGBoost": 0.7295,
+    "TabICL2": 0.6956,
+    "DrugTarget_ResMLP": 0.7423,
+    "Abl_NoProteinLM": 0.7409,
+    "Abl_NoChemLM": 0.7492,
+    "BW_DTI_PRISM": 0.7555
+  },
+  "aggregate_6track_mean_rmse": {
+    "KronRLS": 1.0467,
+    "DeepDTA_1DCNN": 0.8913,
+    "RandomForest": 0.9087,
+    "LightGBM": 0.8646,
+    "CatBoost": 0.8827,
+    "XGBoost": 0.862,
+    "TabICL2": 0.9284,
+    "DrugTarget_ResMLP": 0.8662,
+    "Abl_NoProteinLM": 0.843,
+    "Abl_NoChemLM": 0.822,
+    "BW_DTI_PRISM": 0.8201
+  },
+  "aggregate_6track_mean_mse": {
+    "KronRLS": 1.2319,
+    "DeepDTA_1DCNN": 0.882,
+    "RandomForest": 0.9029,
+    "LightGBM": 0.8168,
+    "CatBoost": 0.8532,
+    "XGBoost": 0.8141,
+    "TabICL2": 0.9371,
+    "DrugTarget_ResMLP": 0.8375,
+    "Abl_NoProteinLM": 0.7827,
+    "Abl_NoChemLM": 0.7458,
+    "BW_DTI_PRISM": 0.7457
+  },
+  "aggregate_6track_mean_rm2": {
+    "KronRLS": 0.0781,
+    "DeepDTA_1DCNN": 0.3123,
+    "RandomForest": 0.2613,
+    "LightGBM": 0.3257,
+    "CatBoost": 0.3003,
+    "XGBoost": 0.3295,
+    "TabICL2": 0.2382,
+    "DrugTarget_ResMLP": 0.3302,
+    "Abl_NoProteinLM": 0.3673,
+    "Abl_NoChemLM": 0.3943,
+    "BW_DTI_PRISM": 0.3984
+  },
+  "aggregate_cold_drug_ci": {
+    "KronRLS": 0.6084,
+    "DeepDTA_1DCNN": 0.7168,
+    "RandomForest": 0.7161,
+    "LightGBM": 0.7204,
+    "CatBoost": 0.7197,
+    "XGBoost": 0.7253,
+    "TabICL2": 0.6905,
+    "DrugTarget_ResMLP": 0.7454,
+    "Abl_NoProteinLM": 0.7489,
+    "Abl_NoChemLM": 0.7444,
+    "BW_DTI_PRISM": 0.7561
+  },
+  "aggregate_cold_drug_rmse": {
+    "KronRLS": 1.0685,
+    "DeepDTA_1DCNN": 0.8882,
+    "RandomForest": 0.8942,
+    "LightGBM": 0.8584,
+    "CatBoost": 0.8789,
+    "XGBoost": 0.8539,
+    "TabICL2": 0.9255,
+    "DrugTarget_ResMLP": 0.8476,
+    "Abl_NoProteinLM": 0.8138,
+    "Abl_NoChemLM": 0.8081,
+    "BW_DTI_PRISM": 0.804
+  },
+  "aggregate_cold_target_ci": {
+    "KronRLS": 0.6364,
+    "DeepDTA_1DCNN": 0.7321,
+    "RandomForest": 0.7063,
+    "LightGBM": 0.7334,
+    "CatBoost": 0.7267,
+    "XGBoost": 0.7338,
+    "TabICL2": 0.7008,
+    "DrugTarget_ResMLP": 0.7392,
+    "Abl_NoProteinLM": 0.7329,
+    "Abl_NoChemLM": 0.7539,
+    "BW_DTI_PRISM": 0.7549
+  },
+  "aggregate_cold_target_rmse": {
+    "KronRLS": 1.0249,
+    "DeepDTA_1DCNN": 0.8944,
+    "RandomForest": 0.9231,
+    "LightGBM": 0.8707,
+    "CatBoost": 0.8866,
+    "XGBoost": 0.8702,
+    "TabICL2": 0.9312,
+    "DrugTarget_ResMLP": 0.8848,
+    "Abl_NoProteinLM": 0.8722,
+    "Abl_NoChemLM": 0.8358,
+    "BW_DTI_PRISM": 0.8362
+  },
+  "tracks": {
+    "DAVIS__cold_drug": {
+      "dataset": "DAVIS",
+      "regime": "cold_drug",
+      "y_unit": "pKd",
+      "n_pairs": 25772,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.6249,
+            "std": 0.0238,
+            "seeds": [
+              0.62741,
+              0.64423,
+              0.58058,
+              0.62537,
+              0.64707
+            ]
+          },
+          "mse": {
+            "mean": 0.7102,
+            "std": 0.0874,
+            "seeds": [
+              0.57396,
+              0.64598,
+              0.75087,
+              0.76647,
+              0.81375
+            ]
+          },
+          "rmse": {
+            "mean": 0.8411,
+            "std": 0.0528,
+            "seeds": [
+              0.7576,
+              0.80373,
+              0.86653,
+              0.87548,
+              0.90208
+            ]
+          },
+          "rm2": {
+            "mean": 0.0261,
+            "std": 0.0039,
+            "seeds": [
+              0.02764,
+              0.03248,
+              0.02251,
+              0.0263,
+              0.0218
+            ]
+          },
+          "pearson": {
+            "mean": 0.1654,
+            "std": 0.0137,
+            "seeds": [
+              0.16826,
+              0.187,
+              0.15209,
+              0.17042,
+              0.14924
+            ]
+          },
+          "spearman": {
+            "mean": 0.2399,
+            "std": 0.0424,
+            "seeds": [
+              0.25317,
+              0.24107,
+              0.16405,
+              0.24655,
+              0.29477
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.6753,
+            "std": 0.05,
+            "seeds": [
+              0.64402,
+              0.65466,
+              0.65025,
+              0.65268,
+              0.77514
+            ]
+          },
+          "mse": {
+            "mean": 0.6714,
+            "std": 0.0791,
+            "seeds": [
+              0.72805,
+              0.57625,
+              0.70817,
+              0.76624,
+              0.57838
+            ]
+          },
+          "rmse": {
+            "mean": 0.818,
+            "std": 0.0487,
+            "seeds": [
+              0.85326,
+              0.75911,
+              0.84153,
+              0.87535,
+              0.76051
+            ]
+          },
+          "rm2": {
+            "mean": 0.1275,
+            "std": 0.0948,
+            "seeds": [
+              0.03499,
+              0.13847,
+              0.11392,
+              0.04944,
+              0.30065
+            ]
+          },
+          "pearson": {
+            "mean": 0.3676,
+            "std": 0.1213,
+            "seeds": [
+              0.27959,
+              0.37538,
+              0.33821,
+              0.25089,
+              0.59394
+            ]
+          },
+          "spearman": {
+            "mean": 0.3371,
+            "std": 0.102,
+            "seeds": [
+              0.28532,
+              0.25937,
+              0.3044,
+              0.29773,
+              0.53884
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.6878,
+            "std": 0.0311,
+            "seeds": [
+              0.64223,
+              0.68057,
+              0.67359,
+              0.70944,
+              0.73292
+            ]
+          },
+          "mse": {
+            "mean": 0.6338,
+            "std": 0.0569,
+            "seeds": [
+              0.55347,
+              0.60283,
+              0.72008,
+              0.6233,
+              0.66909
+            ]
+          },
+          "rmse": {
+            "mean": 0.7953,
+            "std": 0.0357,
+            "seeds": [
+              0.74396,
+              0.77642,
+              0.84858,
+              0.78949,
+              0.81798
+            ]
+          },
+          "rm2": {
+            "mean": 0.143,
+            "std": 0.0615,
+            "seeds": [
+              0.07143,
+              0.09158,
+              0.12051,
+              0.21884,
+              0.21269
+            ]
+          },
+          "pearson": {
+            "mean": 0.4109,
+            "std": 0.11,
+            "seeds": [
+              0.2755,
+              0.31456,
+              0.38838,
+              0.53068,
+              0.54534
+            ]
+          },
+          "spearman": {
+            "mean": 0.359,
+            "std": 0.0653,
+            "seeds": [
+              0.28243,
+              0.30094,
+              0.34842,
+              0.40461,
+              0.45849
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.6702,
+            "std": 0.0298,
+            "seeds": [
+              0.64944,
+              0.69477,
+              0.6348,
+              0.71467,
+              0.65721
+            ]
+          },
+          "mse": {
+            "mean": 0.6483,
+            "std": 0.0718,
+            "seeds": [
+              0.61377,
+              0.55895,
+              0.69026,
+              0.61362,
+              0.76497
+            ]
+          },
+          "rmse": {
+            "mean": 0.804,
+            "std": 0.0441,
+            "seeds": [
+              0.78343,
+              0.74763,
+              0.83082,
+              0.78334,
+              0.87462
+            ]
+          },
+          "rm2": {
+            "mean": 0.1278,
+            "std": 0.0671,
+            "seeds": [
+              0.05116,
+              0.17234,
+              0.09775,
+              0.23565,
+              0.08195
+            ]
+          },
+          "pearson": {
+            "mean": 0.3737,
+            "std": 0.0917,
+            "seeds": [
+              0.27983,
+              0.45089,
+              0.3206,
+              0.51367,
+              0.30364
+            ]
+          },
+          "spearman": {
+            "mean": 0.3245,
+            "std": 0.0488,
+            "seeds": [
+              0.29631,
+              0.323,
+              0.27121,
+              0.41524,
+              0.31674
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.695,
+            "std": 0.0256,
+            "seeds": [
+              0.65067,
+              0.72796,
+              0.70425,
+              0.6876,
+              0.70469
+            ]
+          },
+          "mse": {
+            "mean": 0.6267,
+            "std": 0.0578,
+            "seeds": [
+              0.55033,
+              0.56731,
+              0.65555,
+              0.66034,
+              0.6999
+            ]
+          },
+          "rmse": {
+            "mean": 0.7908,
+            "std": 0.0367,
+            "seeds": [
+              0.74184,
+              0.7532,
+              0.80966,
+              0.81261,
+              0.8366
+            ]
+          },
+          "rm2": {
+            "mean": 0.1408,
+            "std": 0.031,
+            "seeds": [
+              0.07933,
+              0.15642,
+              0.1509,
+              0.1544,
+              0.16302
+            ]
+          },
+          "pearson": {
+            "mean": 0.4006,
+            "std": 0.051,
+            "seeds": [
+              0.30025,
+              0.43474,
+              0.4159,
+              0.41515,
+              0.43699
+            ]
+          },
+          "spearman": {
+            "mean": 0.3713,
+            "std": 0.0407,
+            "seeds": [
+              0.29799,
+              0.37811,
+              0.40911,
+              0.3633,
+              0.4081
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.6774,
+            "std": 0.0311,
+            "seeds": [
+              0.63088,
+              0.70179,
+              0.65402,
+              0.68467,
+              0.71565
+            ]
+          },
+          "mse": {
+            "mean": 0.6474,
+            "std": 0.0527,
+            "seeds": [
+              0.63219,
+              0.55716,
+              0.67898,
+              0.65495,
+              0.71396
+            ]
+          },
+          "rmse": {
+            "mean": 0.804,
+            "std": 0.0332,
+            "seeds": [
+              0.7951,
+              0.74643,
+              0.824,
+              0.80929,
+              0.84496
+            ]
+          },
+          "rm2": {
+            "mean": 0.1256,
+            "std": 0.0458,
+            "seeds": [
+              0.04605,
+              0.17751,
+              0.10633,
+              0.15212,
+              0.14574
+            ]
+          },
+          "pearson": {
+            "mean": 0.3737,
+            "std": 0.0634,
+            "seeds": [
+              0.27289,
+              0.45104,
+              0.33631,
+              0.4229,
+              0.38511
+            ]
+          },
+          "spearman": {
+            "mean": 0.3384,
+            "std": 0.0561,
+            "seeds": [
+              0.26017,
+              0.33459,
+              0.31,
+              0.35704,
+              0.43022
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.6714,
+            "std": 0.0261,
+            "seeds": [
+              0.66144,
+              0.68535,
+              0.64262,
+              0.65217,
+              0.71522
+            ]
+          },
+          "mse": {
+            "mean": 0.6584,
+            "std": 0.0608,
+            "seeds": [
+              0.57056,
+              0.61026,
+              0.73792,
+              0.70305,
+              0.67002
+            ]
+          },
+          "rmse": {
+            "mean": 0.8105,
+            "std": 0.0377,
+            "seeds": [
+              0.75536,
+              0.78119,
+              0.85902,
+              0.83848,
+              0.81855
+            ]
+          },
+          "rm2": {
+            "mean": 0.0974,
+            "std": 0.0496,
+            "seeds": [
+              0.04581,
+              0.09091,
+              0.06887,
+              0.09037,
+              0.19088
+            ]
+          },
+          "pearson": {
+            "mean": 0.3283,
+            "std": 0.0963,
+            "seeds": [
+              0.23206,
+              0.31334,
+              0.27618,
+              0.30785,
+              0.51189
+            ]
+          },
+          "spearman": {
+            "mean": 0.3279,
+            "std": 0.0496,
+            "seeds": [
+              0.3179,
+              0.31036,
+              0.28703,
+              0.29926,
+              0.42495
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.7089,
+            "std": 0.0397,
+            "seeds": [
+              0.67555,
+              0.71365,
+              0.65899,
+              0.72366,
+              0.77257
+            ]
+          },
+          "mse": {
+            "mean": 0.6695,
+            "std": 0.0909,
+            "seeds": [
+              0.7604,
+              0.58277,
+              0.78461,
+              0.66041,
+              0.55906
+            ]
+          },
+          "rmse": {
+            "mean": 0.8163,
+            "std": 0.0556,
+            "seeds": [
+              0.87201,
+              0.7634,
+              0.88578,
+              0.81266,
+              0.74771
+            ]
+          },
+          "rm2": {
+            "mean": 0.1529,
+            "std": 0.0837,
+            "seeds": [
+              0.04813,
+              0.17016,
+              0.08186,
+              0.17676,
+              0.28751
+            ]
+          },
+          "pearson": {
+            "mean": 0.4583,
+            "std": 0.0966,
+            "seeds": [
+              0.37165,
+              0.43252,
+              0.35293,
+              0.52432,
+              0.61012
+            ]
+          },
+          "spearman": {
+            "mean": 0.3982,
+            "std": 0.0773,
+            "seeds": [
+              0.34757,
+              0.35655,
+              0.32146,
+              0.43051,
+              0.53486
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.7095,
+            "std": 0.0275,
+            "seeds": [
+              0.66582,
+              0.73134,
+              0.69169,
+              0.71765,
+              0.7412
+            ]
+          },
+          "mse": {
+            "mean": 0.5926,
+            "std": 0.0434,
+            "seeds": [
+              0.55337,
+              0.54435,
+              0.65675,
+              0.58004,
+              0.62826
+            ]
+          },
+          "rmse": {
+            "mean": 0.7693,
+            "std": 0.028,
+            "seeds": [
+              0.74389,
+              0.7378,
+              0.8104,
+              0.7616,
+              0.79263
+            ]
+          },
+          "rm2": {
+            "mean": 0.1835,
+            "std": 0.0624,
+            "seeds": [
+              0.08294,
+              0.19428,
+              0.14813,
+              0.25376,
+              0.23862
+            ]
+          },
+          "pearson": {
+            "mean": 0.4427,
+            "std": 0.075,
+            "seeds": [
+              0.32325,
+              0.47114,
+              0.39021,
+              0.51557,
+              0.5133
+            ]
+          },
+          "spearman": {
+            "mean": 0.3987,
+            "std": 0.0497,
+            "seeds": [
+              0.32769,
+              0.38423,
+              0.383,
+              0.41991,
+              0.4786
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.6938,
+            "std": 0.0265,
+            "seeds": [
+              0.67733,
+              0.70655,
+              0.65398,
+              0.69896,
+              0.73202
+            ]
+          },
+          "mse": {
+            "mean": 0.5912,
+            "std": 0.0535,
+            "seeds": [
+              0.53925,
+              0.53522,
+              0.67271,
+              0.57753,
+              0.63153
+            ]
+          },
+          "rmse": {
+            "mean": 0.7682,
+            "std": 0.0345,
+            "seeds": [
+              0.73434,
+              0.73159,
+              0.82019,
+              0.75995,
+              0.79469
+            ]
+          },
+          "rm2": {
+            "mean": 0.1766,
+            "std": 0.0637,
+            "seeds": [
+              0.09524,
+              0.19854,
+              0.10702,
+              0.23684,
+              0.24537
+            ]
+          },
+          "pearson": {
+            "mean": 0.4329,
+            "std": 0.0804,
+            "seeds": [
+              0.33849,
+              0.45796,
+              0.33723,
+              0.51381,
+              0.51692
+            ]
+          },
+          "spearman": {
+            "mean": 0.3691,
+            "std": 0.051,
+            "seeds": [
+              0.35009,
+              0.34262,
+              0.31006,
+              0.38308,
+              0.45986
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.7213,
+            "std": 0.04,
+            "seeds": [
+              0.65983,
+              0.74489,
+              0.69315,
+              0.73571,
+              0.7729
+            ]
+          },
+          "mse": {
+            "mean": 0.5904,
+            "std": 0.0365,
+            "seeds": [
+              0.59888,
+              0.54527,
+              0.65249,
+              0.56392,
+              0.59137
+            ]
+          },
+          "rmse": {
+            "mean": 0.768,
+            "std": 0.0236,
+            "seeds": [
+              0.77388,
+              0.73842,
+              0.80777,
+              0.75095,
+              0.76901
+            ]
+          },
+          "rm2": {
+            "mean": 0.1907,
+            "std": 0.0782,
+            "seeds": [
+              0.06095,
+              0.19734,
+              0.15588,
+              0.26962,
+              0.26957
+            ]
+          },
+          "pearson": {
+            "mean": 0.4569,
+            "std": 0.0957,
+            "seeds": [
+              0.30099,
+              0.47481,
+              0.40509,
+              0.53624,
+              0.56725
+            ]
+          },
+          "spearman": {
+            "mean": 0.4198,
+            "std": 0.0728,
+            "seeds": [
+              0.31672,
+              0.40628,
+              0.38658,
+              0.45368,
+              0.53576
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.0551,
+        "DeepDTA_1DCNN": 0.0339,
+        "DrugTarget_ResMLP": 0.3168,
+        "CatBoost": 0.0949,
+        "LightGBM": 0.1936,
+        "XGBoost": 0.2539,
+        "TabICL2": 0.0517
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.8611,
+        "std_empirical_coverage": 0.0246,
+        "mean_interval_width": 2.0466
+      },
+      "op16_shuffled_null": {
+        "ci": 0.4935,
+        "rmse": 0.8925,
+        "pearson": -0.0039
+      },
+      "elapsed_sec": 1099.6
+    },
+    "DAVIS__cold_target": {
+      "dataset": "DAVIS",
+      "regime": "cold_target",
+      "y_unit": "pKd",
+      "n_pairs": 25772,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.7235,
+            "std": 0.0091,
+            "seeds": [
+              0.73608,
+              0.71841,
+              0.73129,
+              0.71094,
+              0.72072
+            ]
+          },
+          "mse": {
+            "mean": 0.4985,
+            "std": 0.0464,
+            "seeds": [
+              0.42926,
+              0.47656,
+              0.52212,
+              0.56857,
+              0.49595
+            ]
+          },
+          "rmse": {
+            "mean": 0.7053,
+            "std": 0.0329,
+            "seeds": [
+              0.65518,
+              0.69034,
+              0.72258,
+              0.75403,
+              0.70424
+            ]
+          },
+          "rm2": {
+            "mean": 0.2242,
+            "std": 0.0254,
+            "seeds": [
+              0.26238,
+              0.21019,
+              0.24625,
+              0.20393,
+              0.19841
+            ]
+          },
+          "pearson": {
+            "mean": 0.4783,
+            "std": 0.0272,
+            "seeds": [
+              0.51476,
+              0.46441,
+              0.50705,
+              0.45593,
+              0.44925
+            ]
+          },
+          "spearman": {
+            "mean": 0.4051,
+            "std": 0.0179,
+            "seeds": [
+              0.4205,
+              0.3939,
+              0.43253,
+              0.39006,
+              0.38875
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.8048,
+            "std": 0.0102,
+            "seeds": [
+              0.80839,
+              0.81651,
+              0.79665,
+              0.78942,
+              0.81321
+            ]
+          },
+          "mse": {
+            "mean": 0.4086,
+            "std": 0.0529,
+            "seeds": [
+              0.34324,
+              0.36653,
+              0.44496,
+              0.48943,
+              0.3988
+            ]
+          },
+          "rmse": {
+            "mean": 0.6379,
+            "std": 0.0411,
+            "seeds": [
+              0.58587,
+              0.60542,
+              0.66705,
+              0.69959,
+              0.63151
+            ]
+          },
+          "rm2": {
+            "mean": 0.362,
+            "std": 0.0247,
+            "seeds": [
+              0.38714,
+              0.3863,
+              0.3642,
+              0.32046,
+              0.35195
+            ]
+          },
+          "pearson": {
+            "mean": 0.608,
+            "std": 0.0225,
+            "seeds": [
+              0.63279,
+              0.62928,
+              0.61054,
+              0.57205,
+              0.59508
+            ]
+          },
+          "spearman": {
+            "mean": 0.546,
+            "std": 0.0109,
+            "seeds": [
+              0.54342,
+              0.56288,
+              0.54989,
+              0.52922,
+              0.54461
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.7856,
+            "std": 0.0038,
+            "seeds": [
+              0.78318,
+              0.7924,
+              0.78281,
+              0.78261,
+              0.78688
+            ]
+          },
+          "mse": {
+            "mean": 0.4434,
+            "std": 0.0376,
+            "seeds": [
+              0.39104,
+              0.4179,
+              0.4715,
+              0.49702,
+              0.43941
+            ]
+          },
+          "rmse": {
+            "mean": 0.6653,
+            "std": 0.0282,
+            "seeds": [
+              0.62534,
+              0.64645,
+              0.68666,
+              0.705,
+              0.66288
+            ]
+          },
+          "rm2": {
+            "mean": 0.3051,
+            "std": 0.0107,
+            "seeds": [
+              0.31563,
+              0.30861,
+              0.31348,
+              0.30182,
+              0.28593
+            ]
+          },
+          "pearson": {
+            "mean": 0.56,
+            "std": 0.0118,
+            "seeds": [
+              0.56753,
+              0.55917,
+              0.57604,
+              0.55637,
+              0.54093
+            ]
+          },
+          "spearman": {
+            "mean": 0.5135,
+            "std": 0.0102,
+            "seeds": [
+              0.50144,
+              0.52265,
+              0.52448,
+              0.51766,
+              0.50113
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.8076,
+            "std": 0.0034,
+            "seeds": [
+              0.80984,
+              0.80165,
+              0.8061,
+              0.80999,
+              0.81055
+            ]
+          },
+          "mse": {
+            "mean": 0.3979,
+            "std": 0.0304,
+            "seeds": [
+              0.35258,
+              0.38481,
+              0.42734,
+              0.43605,
+              0.38888
+            ]
+          },
+          "rmse": {
+            "mean": 0.6304,
+            "std": 0.0242,
+            "seeds": [
+              0.59378,
+              0.62033,
+              0.65371,
+              0.66034,
+              0.6236
+            ]
+          },
+          "rm2": {
+            "mean": 0.3695,
+            "std": 0.0079,
+            "seeds": [
+              0.38448,
+              0.36244,
+              0.36813,
+              0.36862,
+              0.36364
+            ]
+          },
+          "pearson": {
+            "mean": 0.6203,
+            "std": 0.0119,
+            "seeds": [
+              0.62157,
+              0.60443,
+              0.63288,
+              0.63341,
+              0.60936
+            ]
+          },
+          "spearman": {
+            "mean": 0.5508,
+            "std": 0.0118,
+            "seeds": [
+              0.54642,
+              0.53794,
+              0.56499,
+              0.56463,
+              0.54012
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.8054,
+            "std": 0.0052,
+            "seeds": [
+              0.80414,
+              0.80804,
+              0.79601,
+              0.80812,
+              0.81083
+            ]
+          },
+          "mse": {
+            "mean": 0.4097,
+            "std": 0.0353,
+            "seeds": [
+              0.36123,
+              0.3891,
+              0.4483,
+              0.45245,
+              0.39722
+            ]
+          },
+          "rmse": {
+            "mean": 0.6395,
+            "std": 0.0276,
+            "seeds": [
+              0.60102,
+              0.62378,
+              0.66955,
+              0.67264,
+              0.63025
+            ]
+          },
+          "rm2": {
+            "mean": 0.3491,
+            "std": 0.0066,
+            "seeds": [
+              0.3616,
+              0.34706,
+              0.34202,
+              0.34656,
+              0.34848
+            ]
+          },
+          "pearson": {
+            "mean": 0.606,
+            "std": 0.0061,
+            "seeds": [
+              0.60827,
+              0.59945,
+              0.60755,
+              0.61547,
+              0.59941
+            ]
+          },
+          "spearman": {
+            "mean": 0.5475,
+            "std": 0.0087,
+            "seeds": [
+              0.53676,
+              0.54965,
+              0.54882,
+              0.56185,
+              0.54044
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.8064,
+            "std": 0.003,
+            "seeds": [
+              0.80222,
+              0.81025,
+              0.8051,
+              0.80925,
+              0.80508
+            ]
+          },
+          "mse": {
+            "mean": 0.396,
+            "std": 0.0302,
+            "seeds": [
+              0.35837,
+              0.36625,
+              0.42491,
+              0.43375,
+              0.39687
+            ]
+          },
+          "rmse": {
+            "mean": 0.6288,
+            "std": 0.024,
+            "seeds": [
+              0.59864,
+              0.60519,
+              0.65185,
+              0.6586,
+              0.62998
+            ]
+          },
+          "rm2": {
+            "mean": 0.3733,
+            "std": 0.0102,
+            "seeds": [
+              0.37344,
+              0.38837,
+              0.37443,
+              0.37388,
+              0.35627
+            ]
+          },
+          "pearson": {
+            "mean": 0.6221,
+            "std": 0.0144,
+            "seeds": [
+              0.6127,
+              0.62975,
+              0.63485,
+              0.63479,
+              0.59826
+            ]
+          },
+          "spearman": {
+            "mean": 0.5484,
+            "std": 0.0138,
+            "seeds": [
+              0.53364,
+              0.55197,
+              0.56329,
+              0.56213,
+              0.53086
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.7916,
+            "std": 0.0072,
+            "seeds": [
+              0.80342,
+              0.78274,
+              0.79082,
+              0.78631,
+              0.79466
+            ]
+          },
+          "mse": {
+            "mean": 0.4407,
+            "std": 0.0421,
+            "seeds": [
+              0.37101,
+              0.43107,
+              0.47278,
+              0.4939,
+              0.43498
+            ]
+          },
+          "rmse": {
+            "mean": 0.6631,
+            "std": 0.0321,
+            "seeds": [
+              0.60911,
+              0.65656,
+              0.68759,
+              0.70278,
+              0.65953
+            ]
+          },
+          "rm2": {
+            "mean": 0.3064,
+            "std": 0.0224,
+            "seeds": [
+              0.33862,
+              0.27959,
+              0.32587,
+              0.30025,
+              0.28786
+            ]
+          },
+          "pearson": {
+            "mean": 0.5646,
+            "std": 0.0208,
+            "seeds": [
+              0.59767,
+              0.54044,
+              0.57448,
+              0.56547,
+              0.54476
+            ]
+          },
+          "spearman": {
+            "mean": 0.5255,
+            "std": 0.0128,
+            "seeds": [
+              0.53817,
+              0.5073,
+              0.54114,
+              0.52468,
+              0.51616
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.8049,
+            "std": 0.0121,
+            "seeds": [
+              0.81187,
+              0.82063,
+              0.80816,
+              0.78507,
+              0.79894
+            ]
+          },
+          "mse": {
+            "mean": 0.3797,
+            "std": 0.0404,
+            "seeds": [
+              0.33418,
+              0.34126,
+              0.43034,
+              0.42351,
+              0.36904
+            ]
+          },
+          "rmse": {
+            "mean": 0.6153,
+            "std": 0.0327,
+            "seeds": [
+              0.57808,
+              0.58418,
+              0.65601,
+              0.65078,
+              0.60749
+            ]
+          },
+          "rm2": {
+            "mean": 0.3655,
+            "std": 0.0148,
+            "seeds": [
+              0.36363,
+              0.38796,
+              0.34582,
+              0.37505,
+              0.35492
+            ]
+          },
+          "pearson": {
+            "mean": 0.6686,
+            "std": 0.01,
+            "seeds": [
+              0.67618,
+              0.6835,
+              0.65483,
+              0.66444,
+              0.66427
+            ]
+          },
+          "spearman": {
+            "mean": 0.5441,
+            "std": 0.0225,
+            "seeds": [
+              0.54786,
+              0.56772,
+              0.56866,
+              0.51823,
+              0.51794
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.8023,
+            "std": 0.0044,
+            "seeds": [
+              0.80154,
+              0.80406,
+              0.79866,
+              0.7974,
+              0.80987
+            ]
+          },
+          "mse": {
+            "mean": 0.4103,
+            "std": 0.0348,
+            "seeds": [
+              0.36151,
+              0.39525,
+              0.43435,
+              0.4625,
+              0.39773
+            ]
+          },
+          "rmse": {
+            "mean": 0.6399,
+            "std": 0.0271,
+            "seeds": [
+              0.60126,
+              0.62869,
+              0.65906,
+              0.68007,
+              0.63066
+            ]
+          },
+          "rm2": {
+            "mean": 0.3572,
+            "std": 0.013,
+            "seeds": [
+              0.36616,
+              0.34159,
+              0.37778,
+              0.35012,
+              0.3505
+            ]
+          },
+          "pearson": {
+            "mean": 0.6033,
+            "std": 0.0108,
+            "seeds": [
+              0.60617,
+              0.59029,
+              0.62215,
+              0.60069,
+              0.59696
+            ]
+          },
+          "spearman": {
+            "mean": 0.5408,
+            "std": 0.0065,
+            "seeds": [
+              0.53136,
+              0.54081,
+              0.55151,
+              0.54227,
+              0.53822
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.834,
+            "std": 0.0033,
+            "seeds": [
+              0.83423,
+              0.83479,
+              0.83463,
+              0.82809,
+              0.83817
+            ]
+          },
+          "mse": {
+            "mean": 0.3436,
+            "std": 0.0301,
+            "seeds": [
+              0.3044,
+              0.32492,
+              0.3727,
+              0.3842,
+              0.33183
+            ]
+          },
+          "rmse": {
+            "mean": 0.5856,
+            "std": 0.0256,
+            "seeds": [
+              0.55172,
+              0.57002,
+              0.61049,
+              0.61984,
+              0.57605
+            ]
+          },
+          "rm2": {
+            "mean": 0.4633,
+            "std": 0.0072,
+            "seeds": [
+              0.45375,
+              0.4646,
+              0.46891,
+              0.47273,
+              0.45644
+            ]
+          },
+          "pearson": {
+            "mean": 0.6856,
+            "std": 0.0041,
+            "seeds": [
+              0.6844,
+              0.68208,
+              0.69005,
+              0.69075,
+              0.6808
+            ]
+          },
+          "spearman": {
+            "mean": 0.5936,
+            "std": 0.0103,
+            "seeds": [
+              0.58585,
+              0.5913,
+              0.61303,
+              0.59333,
+              0.58432
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.8345,
+            "std": 0.0108,
+            "seeds": [
+              0.83832,
+              0.84935,
+              0.82937,
+              0.817,
+              0.83864
+            ]
+          },
+          "mse": {
+            "mean": 0.3407,
+            "std": 0.039,
+            "seeds": [
+              0.29548,
+              0.30528,
+              0.38275,
+              0.38996,
+              0.33023
+            ]
+          },
+          "rmse": {
+            "mean": 0.5828,
+            "std": 0.0333,
+            "seeds": [
+              0.54359,
+              0.55252,
+              0.61867,
+              0.62447,
+              0.57465
+            ]
+          },
+          "rm2": {
+            "mean": 0.4648,
+            "std": 0.012,
+            "seeds": [
+              0.46846,
+              0.48369,
+              0.44657,
+              0.46006,
+              0.46541
+            ]
+          },
+          "pearson": {
+            "mean": 0.6892,
+            "std": 0.01,
+            "seeds": [
+              0.69557,
+              0.70586,
+              0.68014,
+              0.68222,
+              0.68229
+            ]
+          },
+          "spearman": {
+            "mean": 0.5941,
+            "std": 0.0145,
+            "seeds": [
+              0.59191,
+              0.61498,
+              0.60493,
+              0.57381,
+              0.58505
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.0114,
+        "DeepDTA_1DCNN": 0.2094,
+        "DrugTarget_ResMLP": 0.5755,
+        "CatBoost": 0.0273,
+        "LightGBM": 0.0908,
+        "XGBoost": 0.0505,
+        "TabICL2": 0.0351
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.8978,
+        "std_empirical_coverage": 0.0122,
+        "mean_interval_width": 1.8651
+      },
+      "op16_shuffled_null": {
+        "ci": 0.505,
+        "rmse": 0.8517,
+        "pearson": 0.0044
+      },
+      "elapsed_sec": 1139.3
+    },
+    "BindingDB_Kd__cold_drug": {
+      "dataset": "BindingDB_Kd",
+      "regime": "cold_drug",
+      "y_unit": "pKd",
+      "n_pairs": 33162,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.5914,
+            "std": 0.0117,
+            "seeds": [
+              0.61062,
+              0.57989,
+              0.59942,
+              0.58417,
+              0.58306
+            ]
+          },
+          "mse": {
+            "mean": 2.479,
+            "std": 0.1348,
+            "seeds": [
+              2.23413,
+              2.58391,
+              2.56655,
+              2.43167,
+              2.57878
+            ]
+          },
+          "rmse": {
+            "mean": 1.5739,
+            "std": 0.0434,
+            "seeds": [
+              1.4947,
+              1.60745,
+              1.60205,
+              1.55938,
+              1.60586
+            ]
+          },
+          "rm2": {
+            "mean": 0.0575,
+            "std": 0.0158,
+            "seeds": [
+              0.07354,
+              0.0363,
+              0.07582,
+              0.04319,
+              0.05843
+            ]
+          },
+          "pearson": {
+            "mean": 0.2438,
+            "std": 0.0373,
+            "seeds": [
+              0.27515,
+              0.19062,
+              0.29063,
+              0.21353,
+              0.24904
+            ]
+          },
+          "spearman": {
+            "mean": 0.2805,
+            "std": 0.0332,
+            "seeds": [
+              0.33196,
+              0.24486,
+              0.30656,
+              0.26333,
+              0.25554
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.7485,
+            "std": 0.0168,
+            "seeds": [
+              0.72783,
+              0.76374,
+              0.77057,
+              0.73216,
+              0.74819
+            ]
+          },
+          "mse": {
+            "mean": 1.3668,
+            "std": 0.0852,
+            "seeds": [
+              1.34193,
+              1.32997,
+              1.24324,
+              1.42822,
+              1.49039
+            ]
+          },
+          "rmse": {
+            "mean": 1.1685,
+            "std": 0.0364,
+            "seeds": [
+              1.15842,
+              1.15324,
+              1.11501,
+              1.19508,
+              1.22082
+            ]
+          },
+          "rm2": {
+            "mean": 0.4497,
+            "std": 0.043,
+            "seeds": [
+              0.417,
+              0.46204,
+              0.52878,
+              0.41457,
+              0.42612
+            ]
+          },
+          "pearson": {
+            "mean": 0.7013,
+            "std": 0.03,
+            "seeds": [
+              0.67075,
+              0.72048,
+              0.75089,
+              0.67979,
+              0.68445
+            ]
+          },
+          "spearman": {
+            "mean": 0.6684,
+            "std": 0.0385,
+            "seeds": [
+              0.62205,
+              0.70335,
+              0.71981,
+              0.63086,
+              0.66617
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.7525,
+            "std": 0.0104,
+            "seeds": [
+              0.74877,
+              0.75151,
+              0.77159,
+              0.73998,
+              0.7507
+            ]
+          },
+          "mse": {
+            "mean": 1.3797,
+            "std": 0.0973,
+            "seeds": [
+              1.3052,
+              1.51815,
+              1.30203,
+              1.29553,
+              1.47743
+            ]
+          },
+          "rmse": {
+            "mean": 1.1739,
+            "std": 0.0411,
+            "seeds": [
+              1.14245,
+              1.23213,
+              1.14107,
+              1.13821,
+              1.21549
+            ]
+          },
+          "rm2": {
+            "mean": 0.4163,
+            "std": 0.0242,
+            "seeds": [
+              0.40519,
+              0.38451,
+              0.45459,
+              0.43097,
+              0.40602
+            ]
+          },
+          "pearson": {
+            "mean": 0.7136,
+            "std": 0.023,
+            "seeds": [
+              0.70289,
+              0.68599,
+              0.75422,
+              0.72011,
+              0.70455
+            ]
+          },
+          "spearman": {
+            "mean": 0.683,
+            "std": 0.0247,
+            "seeds": [
+              0.67409,
+              0.68759,
+              0.72632,
+              0.65105,
+              0.67575
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.7629,
+            "std": 0.0107,
+            "seeds": [
+              0.75367,
+              0.7668,
+              0.78045,
+              0.74998,
+              0.76382
+            ]
+          },
+          "mse": {
+            "mean": 1.1944,
+            "std": 0.0652,
+            "seeds": [
+              1.14929,
+              1.26476,
+              1.10838,
+              1.17473,
+              1.27508
+            ]
+          },
+          "rmse": {
+            "mean": 1.0925,
+            "std": 0.0298,
+            "seeds": [
+              1.07205,
+              1.12462,
+              1.0528,
+              1.08385,
+              1.12919
+            ]
+          },
+          "rm2": {
+            "mean": 0.5074,
+            "std": 0.0246,
+            "seeds": [
+              0.4923,
+              0.48845,
+              0.5547,
+              0.50833,
+              0.49343
+            ]
+          },
+          "pearson": {
+            "mean": 0.7423,
+            "std": 0.0183,
+            "seeds": [
+              0.72744,
+              0.73264,
+              0.77827,
+              0.73591,
+              0.73726
+            ]
+          },
+          "spearman": {
+            "mean": 0.7066,
+            "std": 0.0255,
+            "seeds": [
+              0.68438,
+              0.72157,
+              0.74493,
+              0.67389,
+              0.70848
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.7471,
+            "std": 0.0084,
+            "seeds": [
+              0.74054,
+              0.7496,
+              0.7622,
+              0.73877,
+              0.74456
+            ]
+          },
+          "mse": {
+            "mean": 1.3232,
+            "std": 0.0728,
+            "seeds": [
+              1.25575,
+              1.41217,
+              1.24797,
+              1.29109,
+              1.40899
+            ]
+          },
+          "rmse": {
+            "mean": 1.1499,
+            "std": 0.0315,
+            "seeds": [
+              1.1206,
+              1.18835,
+              1.11713,
+              1.13626,
+              1.18701
+            ]
+          },
+          "rm2": {
+            "mean": 0.4562,
+            "std": 0.0234,
+            "seeds": [
+              0.44449,
+              0.43158,
+              0.49987,
+              0.45764,
+              0.44748
+            ]
+          },
+          "pearson": {
+            "mean": 0.7111,
+            "std": 0.0188,
+            "seeds": [
+              0.6985,
+              0.69751,
+              0.74801,
+              0.70601,
+              0.70545
+            ]
+          },
+          "spearman": {
+            "mean": 0.6725,
+            "std": 0.0212,
+            "seeds": [
+              0.65521,
+              0.68385,
+              0.70779,
+              0.64923,
+              0.66664
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.766,
+            "std": 0.0095,
+            "seeds": [
+              0.75781,
+              0.77087,
+              0.78023,
+              0.75369,
+              0.76732
+            ]
+          },
+          "mse": {
+            "mean": 1.1749,
+            "std": 0.065,
+            "seeds": [
+              1.11724,
+              1.24019,
+              1.10132,
+              1.15338,
+              1.26246
+            ]
+          },
+          "rmse": {
+            "mean": 1.0835,
+            "std": 0.0299,
+            "seeds": [
+              1.05699,
+              1.11364,
+              1.04944,
+              1.07395,
+              1.12359
+            ]
+          },
+          "rm2": {
+            "mean": 0.5152,
+            "std": 0.0231,
+            "seeds": [
+              0.50182,
+              0.49645,
+              0.55906,
+              0.51756,
+              0.50089
+            ]
+          },
+          "pearson": {
+            "mean": 0.7473,
+            "std": 0.0161,
+            "seeds": [
+              0.73697,
+              0.73941,
+              0.77943,
+              0.74142,
+              0.73934
+            ]
+          },
+          "spearman": {
+            "mean": 0.7135,
+            "std": 0.023,
+            "seeds": [
+              0.69446,
+              0.73063,
+              0.74479,
+              0.68175,
+              0.7159
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.7181,
+            "std": 0.0097,
+            "seeds": [
+              0.71263,
+              0.71514,
+              0.73361,
+              0.70543,
+              0.72377
+            ]
+          },
+          "mse": {
+            "mean": 1.5112,
+            "std": 0.072,
+            "seeds": [
+              1.40171,
+              1.62169,
+              1.47796,
+              1.52026,
+              1.53434
+            ]
+          },
+          "rmse": {
+            "mean": 1.229,
+            "std": 0.0293,
+            "seeds": [
+              1.18394,
+              1.27345,
+              1.21571,
+              1.23299,
+              1.23868
+            ]
+          },
+          "rm2": {
+            "mean": 0.4139,
+            "std": 0.025,
+            "seeds": [
+              0.40084,
+              0.39127,
+              0.4577,
+              0.39429,
+              0.42522
+            ]
+          },
+          "pearson": {
+            "mean": 0.6519,
+            "std": 0.0195,
+            "seeds": [
+              0.65062,
+              0.62872,
+              0.68201,
+              0.63418,
+              0.6638
+            ]
+          },
+          "spearman": {
+            "mean": 0.601,
+            "std": 0.0234,
+            "seeds": [
+              0.58844,
+              0.59714,
+              0.63781,
+              0.56846,
+              0.61309
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.7791,
+            "std": 0.0116,
+            "seeds": [
+              0.77158,
+              0.78113,
+              0.79953,
+              0.76499,
+              0.77846
+            ]
+          },
+          "mse": {
+            "mean": 1.1469,
+            "std": 0.0769,
+            "seeds": [
+              1.09249,
+              1.21704,
+              1.02772,
+              1.16593,
+              1.23142
+            ]
+          },
+          "rmse": {
+            "mean": 1.0703,
+            "std": 0.0362,
+            "seeds": [
+              1.04522,
+              1.1032,
+              1.01376,
+              1.07978,
+              1.10969
+            ]
+          },
+          "rm2": {
+            "mean": 0.504,
+            "std": 0.0324,
+            "seeds": [
+              0.48371,
+              0.48847,
+              0.5684,
+              0.48536,
+              0.49426
+            ]
+          },
+          "pearson": {
+            "mean": 0.7631,
+            "std": 0.019,
+            "seeds": [
+              0.75559,
+              0.75214,
+              0.80108,
+              0.75409,
+              0.7526
+            ]
+          },
+          "spearman": {
+            "mean": 0.7363,
+            "std": 0.0266,
+            "seeds": [
+              0.71797,
+              0.74682,
+              0.78007,
+              0.70194,
+              0.73483
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.7786,
+            "std": 0.0114,
+            "seeds": [
+              0.77261,
+              0.78135,
+              0.79751,
+              0.76295,
+              0.77836
+            ]
+          },
+          "mse": {
+            "mean": 1.0772,
+            "std": 0.0764,
+            "seeds": [
+              1.01686,
+              1.16428,
+              0.97193,
+              1.07273,
+              1.16011
+            ]
+          },
+          "rmse": {
+            "mean": 1.0372,
+            "std": 0.0369,
+            "seeds": [
+              1.0084,
+              1.07902,
+              0.98587,
+              1.03573,
+              1.07708
+            ]
+          },
+          "rm2": {
+            "mean": 0.5802,
+            "std": 0.03,
+            "seeds": [
+              0.57098,
+              0.55506,
+              0.63875,
+              0.5735,
+              0.56273
+            ]
+          },
+          "pearson": {
+            "mean": 0.768,
+            "std": 0.0189,
+            "seeds": [
+              0.76102,
+              0.75291,
+              0.80525,
+              0.76028,
+              0.76045
+            ]
+          },
+          "spearman": {
+            "mean": 0.7379,
+            "std": 0.0262,
+            "seeds": [
+              0.72325,
+              0.75252,
+              0.77748,
+              0.70002,
+              0.73637
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.7814,
+            "std": 0.0128,
+            "seeds": [
+              0.77107,
+              0.79067,
+              0.79827,
+              0.76303,
+              0.78382
+            ]
+          },
+          "mse": {
+            "mean": 1.0514,
+            "std": 0.0548,
+            "seeds": [
+              1.00623,
+              1.0743,
+              0.97187,
+              1.0803,
+              1.12411
+            ]
+          },
+          "rmse": {
+            "mean": 1.025,
+            "std": 0.0268,
+            "seeds": [
+              1.00311,
+              1.03649,
+              0.98584,
+              1.03937,
+              1.06024
+            ]
+          },
+          "rm2": {
+            "mean": 0.5832,
+            "std": 0.0183,
+            "seeds": [
+              0.57357,
+              0.57657,
+              0.61937,
+              0.56958,
+              0.57668
+            ]
+          },
+          "pearson": {
+            "mean": 0.7747,
+            "std": 0.0167,
+            "seeds": [
+              0.76465,
+              0.77522,
+              0.80641,
+              0.75878,
+              0.76852
+            ]
+          },
+          "spearman": {
+            "mean": 0.7419,
+            "std": 0.0288,
+            "seeds": [
+              0.72047,
+              0.76726,
+              0.77711,
+              0.69948,
+              0.74503
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.7847,
+            "std": 0.0113,
+            "seeds": [
+              0.77788,
+              0.78702,
+              0.80402,
+              0.76995,
+              0.78446
+            ]
+          },
+          "mse": {
+            "mean": 1.0343,
+            "std": 0.0751,
+            "seeds": [
+              0.9738,
+              1.11168,
+              0.93186,
+              1.02994,
+              1.12411
+            ]
+          },
+          "rmse": {
+            "mean": 1.0163,
+            "std": 0.037,
+            "seeds": [
+              0.98681,
+              1.05436,
+              0.96533,
+              1.01486,
+              1.06024
+            ]
+          },
+          "rm2": {
+            "mean": 0.5812,
+            "std": 0.032,
+            "seeds": [
+              0.58961,
+              0.54904,
+              0.63912,
+              0.5699,
+              0.55817
+            ]
+          },
+          "pearson": {
+            "mean": 0.78,
+            "std": 0.0175,
+            "seeds": [
+              0.77282,
+              0.76866,
+              0.81479,
+              0.7737,
+              0.77007
+            ]
+          },
+          "spearman": {
+            "mean": 0.7504,
+            "std": 0.0252,
+            "seeds": [
+              0.7339,
+              0.76248,
+              0.7904,
+              0.71647,
+              0.74876
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.0121,
+        "DeepDTA_1DCNN": 0.1259,
+        "DrugTarget_ResMLP": 0.4349,
+        "CatBoost": 0.0462,
+        "LightGBM": 0.1221,
+        "XGBoost": 0.2002,
+        "TabICL2": 0.0586
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.9087,
+        "std_empirical_coverage": 0.0167,
+        "mean_interval_width": 3.376
+      },
+      "op16_shuffled_null": {
+        "ci": 0.4928,
+        "rmse": 1.7097,
+        "pearson": -0.0204
+      },
+      "elapsed_sec": 1811.2
+    },
+    "BindingDB_Kd__cold_target": {
+      "dataset": "BindingDB_Kd",
+      "regime": "cold_target",
+      "y_unit": "pKd",
+      "n_pairs": 33162,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.57,
+            "std": 0.0119,
+            "seeds": [
+              0.55475,
+              0.58912,
+              0.56766,
+              0.56193,
+              0.57635
+            ]
+          },
+          "mse": {
+            "mean": 2.3985,
+            "std": 0.2228,
+            "seeds": [
+              2.18162,
+              2.76306,
+              2.49241,
+              2.15464,
+              2.40053
+            ]
+          },
+          "rmse": {
+            "mean": 1.547,
+            "std": 0.0713,
+            "seeds": [
+              1.47703,
+              1.66225,
+              1.57874,
+              1.46787,
+              1.54937
+            ]
+          },
+          "rm2": {
+            "mean": 0.029,
+            "std": 0.0183,
+            "seeds": [
+              0.04148,
+              0.00803,
+              0.00871,
+              0.05478,
+              0.0319
+            ]
+          },
+          "pearson": {
+            "mean": 0.1662,
+            "std": 0.0627,
+            "seeds": [
+              0.22563,
+              0.09056,
+              0.09603,
+              0.23882,
+              0.1801
+            ]
+          },
+          "spearman": {
+            "mean": 0.2126,
+            "std": 0.0393,
+            "seeds": [
+              0.16552,
+              0.27713,
+              0.20313,
+              0.18381,
+              0.23352
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.662,
+            "std": 0.0232,
+            "seeds": [
+              0.64093,
+              0.64316,
+              0.68102,
+              0.64677,
+              0.69793
+            ]
+          },
+          "mse": {
+            "mean": 1.9638,
+            "std": 0.2738,
+            "seeds": [
+              1.93052,
+              2.41299,
+              1.72122,
+              2.09883,
+              1.65558
+            ]
+          },
+          "rmse": {
+            "mean": 1.398,
+            "std": 0.0965,
+            "seeds": [
+              1.38943,
+              1.55338,
+              1.31195,
+              1.44873,
+              1.28669
+            ]
+          },
+          "rm2": {
+            "mean": 0.2098,
+            "std": 0.0757,
+            "seeds": [
+              0.14673,
+              0.15878,
+              0.29822,
+              0.13922,
+              0.30627
+            ]
+          },
+          "pearson": {
+            "mean": 0.5006,
+            "std": 0.0637,
+            "seeds": [
+              0.45168,
+              0.44364,
+              0.57466,
+              0.45091,
+              0.58227
+            ]
+          },
+          "spearman": {
+            "mean": 0.4558,
+            "std": 0.0607,
+            "seeds": [
+              0.39648,
+              0.40798,
+              0.50485,
+              0.41973,
+              0.5502
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.6529,
+            "std": 0.0302,
+            "seeds": [
+              0.65742,
+              0.59414,
+              0.66701,
+              0.66695,
+              0.67917
+            ]
+          },
+          "mse": {
+            "mean": 1.9338,
+            "std": 0.297,
+            "seeds": [
+              1.68308,
+              2.5006,
+              1.84661,
+              1.7117,
+              1.92701
+            ]
+          },
+          "rmse": {
+            "mean": 1.3868,
+            "std": 0.1027,
+            "seeds": [
+              1.29733,
+              1.58133,
+              1.3589,
+              1.30832,
+              1.38817
+            ]
+          },
+          "rm2": {
+            "mean": 0.2176,
+            "std": 0.0373,
+            "seeds": [
+              0.22683,
+              0.14497,
+              0.25105,
+              0.23757,
+              0.22735
+            ]
+          },
+          "pearson": {
+            "mean": 0.5026,
+            "std": 0.0598,
+            "seeds": [
+              0.50537,
+              0.38856,
+              0.56092,
+              0.52323,
+              0.53485
+            ]
+          },
+          "spearman": {
+            "mean": 0.4361,
+            "std": 0.0863,
+            "seeds": [
+              0.44717,
+              0.26859,
+              0.47379,
+              0.47846,
+              0.5124
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.6734,
+            "std": 0.0217,
+            "seeds": [
+              0.65196,
+              0.65354,
+              0.68545,
+              0.66654,
+              0.70967
+            ]
+          },
+          "mse": {
+            "mean": 1.7699,
+            "std": 0.232,
+            "seeds": [
+              1.70843,
+              2.22478,
+              1.63915,
+              1.69641,
+              1.58063
+            ]
+          },
+          "rmse": {
+            "mean": 1.3277,
+            "std": 0.0838,
+            "seeds": [
+              1.30707,
+              1.49157,
+              1.28029,
+              1.30246,
+              1.25723
+            ]
+          },
+          "rm2": {
+            "mean": 0.2742,
+            "std": 0.049,
+            "seeds": [
+              0.21698,
+              0.24278,
+              0.32807,
+              0.24533,
+              0.33763
+            ]
+          },
+          "pearson": {
+            "mean": 0.5393,
+            "std": 0.0549,
+            "seeds": [
+              0.48076,
+              0.49741,
+              0.59765,
+              0.50728,
+              0.61325
+            ]
+          },
+          "spearman": {
+            "mean": 0.4914,
+            "std": 0.0602,
+            "seeds": [
+              0.42951,
+              0.43809,
+              0.52087,
+              0.47564,
+              0.59299
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.6643,
+            "std": 0.0231,
+            "seeds": [
+              0.64961,
+              0.64016,
+              0.67585,
+              0.65188,
+              0.70395
+            ]
+          },
+          "mse": {
+            "mean": 1.8182,
+            "std": 0.2445,
+            "seeds": [
+              1.70172,
+              2.29722,
+              1.70166,
+              1.77221,
+              1.61799
+            ]
+          },
+          "rmse": {
+            "mean": 1.3456,
+            "std": 0.0871,
+            "seeds": [
+              1.3045,
+              1.51566,
+              1.30448,
+              1.33124,
+              1.272
+            ]
+          },
+          "rm2": {
+            "mean": 0.2571,
+            "std": 0.0469,
+            "seeds": [
+              0.22931,
+              0.21566,
+              0.30451,
+              0.21316,
+              0.32283
+            ]
+          },
+          "pearson": {
+            "mean": 0.5225,
+            "std": 0.0585,
+            "seeds": [
+              0.48442,
+              0.46745,
+              0.5843,
+              0.47372,
+              0.60265
+            ]
+          },
+          "spearman": {
+            "mean": 0.4655,
+            "std": 0.0619,
+            "seeds": [
+              0.42137,
+              0.40203,
+              0.49662,
+              0.43536,
+              0.5719
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.6721,
+            "std": 0.0214,
+            "seeds": [
+              0.66032,
+              0.63956,
+              0.69364,
+              0.6699,
+              0.69722
+            ]
+          },
+          "mse": {
+            "mean": 1.7922,
+            "std": 0.2668,
+            "seeds": [
+              1.6741,
+              2.32053,
+              1.5889,
+              1.69437,
+              1.68297
+            ]
+          },
+          "rmse": {
+            "mean": 1.3353,
+            "std": 0.0951,
+            "seeds": [
+              1.29387,
+              1.52333,
+              1.26051,
+              1.30168,
+              1.29729
+            ]
+          },
+          "rm2": {
+            "mean": 0.2698,
+            "std": 0.0525,
+            "seeds": [
+              0.23485,
+              0.20519,
+              0.34881,
+              0.24896,
+              0.31097
+            ]
+          },
+          "pearson": {
+            "mean": 0.5324,
+            "std": 0.057,
+            "seeds": [
+              0.49477,
+              0.46509,
+              0.62197,
+              0.50727,
+              0.57286
+            ]
+          },
+          "spearman": {
+            "mean": 0.4869,
+            "std": 0.0587,
+            "seeds": [
+              0.45211,
+              0.39793,
+              0.54288,
+              0.48391,
+              0.55749
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.6528,
+            "std": 0.016,
+            "seeds": [
+              0.64264,
+              0.62888,
+              0.67007,
+              0.65216,
+              0.6702
+            ]
+          },
+          "mse": {
+            "mean": 1.8941,
+            "std": 0.1972,
+            "seeds": [
+              1.76805,
+              2.28679,
+              1.78612,
+              1.80743,
+              1.82186
+            ]
+          },
+          "rmse": {
+            "mean": 1.3745,
+            "std": 0.0692,
+            "seeds": [
+              1.32968,
+              1.51221,
+              1.33646,
+              1.34441,
+              1.34976
+            ]
+          },
+          "rm2": {
+            "mean": 0.2223,
+            "std": 0.0412,
+            "seeds": [
+              0.18912,
+              0.18406,
+              0.28305,
+              0.19456,
+              0.26077
+            ]
+          },
+          "pearson": {
+            "mean": 0.4867,
+            "std": 0.0394,
+            "seeds": [
+              0.46205,
+              0.43919,
+              0.54371,
+              0.46664,
+              0.52215
+            ]
+          },
+          "spearman": {
+            "mean": 0.4339,
+            "std": 0.0424,
+            "seeds": [
+              0.4063,
+              0.37028,
+              0.48067,
+              0.43394,
+              0.47846
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.6759,
+            "std": 0.0342,
+            "seeds": [
+              0.66153,
+              0.62496,
+              0.68086,
+              0.68165,
+              0.73056
+            ]
+          },
+          "mse": {
+            "mean": 1.9921,
+            "std": 0.4197,
+            "seeds": [
+              1.90627,
+              2.75877,
+              1.87851,
+              1.94493,
+              1.47216
+            ]
+          },
+          "rmse": {
+            "mean": 1.404,
+            "std": 0.1443,
+            "seeds": [
+              1.38068,
+              1.66096,
+              1.37059,
+              1.39461,
+              1.21333
+            ]
+          },
+          "rm2": {
+            "mean": 0.2151,
+            "std": 0.0827,
+            "seeds": [
+              0.16985,
+              0.11706,
+              0.23496,
+              0.19131,
+              0.36208
+            ]
+          },
+          "pearson": {
+            "mean": 0.5407,
+            "std": 0.0761,
+            "seeds": [
+              0.51371,
+              0.42638,
+              0.56178,
+              0.53963,
+              0.66185
+            ]
+          },
+          "spearman": {
+            "mean": 0.4909,
+            "std": 0.0915,
+            "seeds": [
+              0.4495,
+              0.35547,
+              0.50039,
+              0.51245,
+              0.63677
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.6702,
+            "std": 0.0219,
+            "seeds": [
+              0.65829,
+              0.63395,
+              0.6784,
+              0.68328,
+              0.69686
+            ]
+          },
+          "mse": {
+            "mean": 1.8034,
+            "std": 0.2829,
+            "seeds": [
+              1.64384,
+              2.36105,
+              1.73756,
+              1.59154,
+              1.68305
+            ]
+          },
+          "rmse": {
+            "mean": 1.3391,
+            "std": 0.1004,
+            "seeds": [
+              1.28212,
+              1.53657,
+              1.31816,
+              1.26156,
+              1.29732
+            ]
+          },
+          "rm2": {
+            "mean": 0.2663,
+            "std": 0.0421,
+            "seeds": [
+              0.24891,
+              0.19202,
+              0.28967,
+              0.29114,
+              0.30969
+            ]
+          },
+          "pearson": {
+            "mean": 0.5297,
+            "std": 0.051,
+            "seeds": [
+              0.50615,
+              0.44106,
+              0.57433,
+              0.55048,
+              0.57634
+            ]
+          },
+          "spearman": {
+            "mean": 0.4819,
+            "std": 0.0607,
+            "seeds": [
+              0.44489,
+              0.38466,
+              0.50361,
+              0.51846,
+              0.5581
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.6859,
+            "std": 0.0219,
+            "seeds": [
+              0.6691,
+              0.68464,
+              0.67222,
+              0.67503,
+              0.72834
+            ]
+          },
+          "mse": {
+            "mean": 1.7084,
+            "std": 0.1887,
+            "seeds": [
+              1.59048,
+              1.99566,
+              1.73075,
+              1.78963,
+              1.43555
+            ]
+          },
+          "rmse": {
+            "mean": 1.3051,
+            "std": 0.0723,
+            "seeds": [
+              1.26114,
+              1.41268,
+              1.31558,
+              1.33777,
+              1.19815
+            ]
+          },
+          "rm2": {
+            "mean": 0.2966,
+            "std": 0.0566,
+            "seeds": [
+              0.27583,
+              0.30598,
+              0.30771,
+              0.20901,
+              0.38443
+            ]
+          },
+          "pearson": {
+            "mean": 0.5676,
+            "std": 0.0516,
+            "seeds": [
+              0.52927,
+              0.5658,
+              0.5612,
+              0.51768,
+              0.66402
+            ]
+          },
+          "spearman": {
+            "mean": 0.5191,
+            "std": 0.0577,
+            "seeds": [
+              0.47227,
+              0.51974,
+              0.48206,
+              0.49145,
+              0.63004
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.6796,
+            "std": 0.0248,
+            "seeds": [
+              0.67175,
+              0.64855,
+              0.68775,
+              0.66763,
+              0.72253
+            ]
+          },
+          "mse": {
+            "mean": 1.7383,
+            "std": 0.2631,
+            "seeds": [
+              1.58332,
+              2.23353,
+              1.6979,
+              1.71135,
+              1.46563
+            ]
+          },
+          "rmse": {
+            "mean": 1.3149,
+            "std": 0.0965,
+            "seeds": [
+              1.2583,
+              1.4945,
+              1.30304,
+              1.30819,
+              1.21063
+            ]
+          },
+          "rm2": {
+            "mean": 0.2845,
+            "std": 0.0561,
+            "seeds": [
+              0.27731,
+              0.22688,
+              0.29876,
+              0.236,
+              0.38368
+            ]
+          },
+          "pearson": {
+            "mean": 0.5547,
+            "std": 0.0576,
+            "seeds": [
+              0.53197,
+              0.48833,
+              0.59444,
+              0.51285,
+              0.64585
+            ]
+          },
+          "spearman": {
+            "mean": 0.5046,
+            "std": 0.0668,
+            "seeds": [
+              0.47576,
+              0.42269,
+              0.52804,
+              0.47615,
+              0.62049
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.0607,
+        "DeepDTA_1DCNN": 0.1845,
+        "DrugTarget_ResMLP": 0.1955,
+        "CatBoost": 0.0414,
+        "LightGBM": 0.086,
+        "XGBoost": 0.0686,
+        "TabICL2": 0.3632
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.8895,
+        "std_empirical_coverage": 0.0513,
+        "mean_interval_width": 4.3276
+      },
+      "op16_shuffled_null": {
+        "ci": 0.4953,
+        "rmse": 1.6577,
+        "pearson": -0.0218
+      },
+      "elapsed_sec": 1509.5
+    },
+    "KIBA__cold_drug": {
+      "dataset": "KIBA",
+      "regime": "cold_drug",
+      "y_unit": "KIBA",
+      "n_pairs": 117657,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.6088,
+            "std": 0.0086,
+            "seeds": [
+              0.59913,
+              0.60742,
+              0.61135,
+              0.60239,
+              0.62387
+            ]
+          },
+          "mse": {
+            "mean": 0.6266,
+            "std": 0.0635,
+            "seeds": [
+              0.6882,
+              0.68858,
+              0.64772,
+              0.58309,
+              0.52553
+            ]
+          },
+          "rmse": {
+            "mean": 0.7905,
+            "std": 0.0407,
+            "seeds": [
+              0.82958,
+              0.82981,
+              0.80481,
+              0.7636,
+              0.72493
+            ]
+          },
+          "rm2": {
+            "mean": 0.0629,
+            "std": 0.01,
+            "seeds": [
+              0.0649,
+              0.05451,
+              0.06869,
+              0.04909,
+              0.07713
+            ]
+          },
+          "pearson": {
+            "mean": 0.2547,
+            "std": 0.0226,
+            "seeds": [
+              0.2626,
+              0.23601,
+              0.26979,
+              0.22165,
+              0.2833
+            ]
+          },
+          "spearman": {
+            "mean": 0.2991,
+            "std": 0.0226,
+            "seeds": [
+              0.27288,
+              0.29566,
+              0.30651,
+              0.28238,
+              0.33802
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.7267,
+            "std": 0.0105,
+            "seeds": [
+              0.72749,
+              0.7161,
+              0.724,
+              0.71954,
+              0.74629
+            ]
+          },
+          "mse": {
+            "mean": 0.4615,
+            "std": 0.0575,
+            "seeds": [
+              0.48489,
+              0.53659,
+              0.48932,
+              0.42666,
+              0.37015
+            ]
+          },
+          "rmse": {
+            "mean": 0.678,
+            "std": 0.043,
+            "seeds": [
+              0.69634,
+              0.73252,
+              0.69951,
+              0.65319,
+              0.6084
+            ]
+          },
+          "rm2": {
+            "mean": 0.3069,
+            "std": 0.0281,
+            "seeds": [
+              0.33225,
+              0.26632,
+              0.30146,
+              0.29069,
+              0.34376
+            ]
+          },
+          "pearson": {
+            "mean": 0.5664,
+            "std": 0.0238,
+            "seeds": [
+              0.58975,
+              0.53303,
+              0.55575,
+              0.55625,
+              0.59733
+            ]
+          },
+          "spearman": {
+            "mean": 0.5866,
+            "std": 0.0231,
+            "seeds": [
+              0.58957,
+              0.56209,
+              0.58626,
+              0.56746,
+              0.62775
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.708,
+            "std": 0.0138,
+            "seeds": [
+              0.71084,
+              0.70679,
+              0.71743,
+              0.68261,
+              0.72239
+            ]
+          },
+          "mse": {
+            "mean": 0.5105,
+            "std": 0.0535,
+            "seeds": [
+              0.55741,
+              0.56022,
+              0.52896,
+              0.48928,
+              0.41658
+            ]
+          },
+          "rmse": {
+            "mean": 0.7135,
+            "std": 0.0383,
+            "seeds": [
+              0.7466,
+              0.74848,
+              0.72729,
+              0.69948,
+              0.64543
+            ]
+          },
+          "rm2": {
+            "mean": 0.2208,
+            "std": 0.0182,
+            "seeds": [
+              0.22421,
+              0.21769,
+              0.22273,
+              0.19113,
+              0.24806
+            ]
+          },
+          "pearson": {
+            "mean": 0.5168,
+            "std": 0.0276,
+            "seeds": [
+              0.52906,
+              0.51731,
+              0.52821,
+              0.46454,
+              0.54502
+            ]
+          },
+          "spearman": {
+            "mean": 0.5508,
+            "std": 0.034,
+            "seeds": [
+              0.5591,
+              0.55055,
+              0.57435,
+              0.48676,
+              0.5832
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.728,
+            "std": 0.0092,
+            "seeds": [
+              0.73102,
+              0.73368,
+              0.72196,
+              0.71364,
+              0.73985
+            ]
+          },
+          "mse": {
+            "mean": 0.4619,
+            "std": 0.0477,
+            "seeds": [
+              0.49085,
+              0.50095,
+              0.49911,
+              0.44173,
+              0.37688
+            ]
+          },
+          "rmse": {
+            "mean": 0.6787,
+            "std": 0.036,
+            "seeds": [
+              0.70061,
+              0.70778,
+              0.70648,
+              0.66463,
+              0.61391
+            ]
+          },
+          "rm2": {
+            "mean": 0.2974,
+            "std": 0.0221,
+            "seeds": [
+              0.31316,
+              0.29199,
+              0.2693,
+              0.28154,
+              0.33086
+            ]
+          },
+          "pearson": {
+            "mean": 0.5634,
+            "std": 0.0242,
+            "seeds": [
+              0.58419,
+              0.57882,
+              0.53516,
+              0.53279,
+              0.5862
+            ]
+          },
+          "spearman": {
+            "mean": 0.5974,
+            "std": 0.023,
+            "seeds": [
+              0.60497,
+              0.61466,
+              0.58207,
+              0.56099,
+              0.62446
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.7169,
+            "std": 0.0094,
+            "seeds": [
+              0.72179,
+              0.71919,
+              0.71158,
+              0.70215,
+              0.72984
+            ]
+          },
+          "mse": {
+            "mean": 0.4856,
+            "std": 0.0497,
+            "seeds": [
+              0.52032,
+              0.53118,
+              0.51706,
+              0.46006,
+              0.39944
+            ]
+          },
+          "rmse": {
+            "mean": 0.6959,
+            "std": 0.0365,
+            "seeds": [
+              0.72133,
+              0.72882,
+              0.71907,
+              0.67828,
+              0.63202
+            ]
+          },
+          "rm2": {
+            "mean": 0.2601,
+            "std": 0.015,
+            "seeds": [
+              0.27092,
+              0.25562,
+              0.24207,
+              0.24866,
+              0.2832
+            ]
+          },
+          "pearson": {
+            "mean": 0.532,
+            "std": 0.0207,
+            "seeds": [
+              0.55099,
+              0.54171,
+              0.51056,
+              0.50379,
+              0.55276
+            ]
+          },
+          "spearman": {
+            "mean": 0.5742,
+            "std": 0.0234,
+            "seeds": [
+              0.58629,
+              0.58217,
+              0.5607,
+              0.53677,
+              0.6051
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.7325,
+            "std": 0.0106,
+            "seeds": [
+              0.73768,
+              0.72774,
+              0.73995,
+              0.71401,
+              0.74305
+            ]
+          },
+          "mse": {
+            "mean": 0.4557,
+            "std": 0.0466,
+            "seeds": [
+              0.48621,
+              0.51086,
+              0.46262,
+              0.44502,
+              0.37385
+            ]
+          },
+          "rmse": {
+            "mean": 0.6741,
+            "std": 0.0352,
+            "seeds": [
+              0.69729,
+              0.71474,
+              0.68016,
+              0.66709,
+              0.61143
+            ]
+          },
+          "rm2": {
+            "mean": 0.3052,
+            "std": 0.0211,
+            "seeds": [
+              0.31587,
+              0.28458,
+              0.31293,
+              0.27764,
+              0.33477
+            ]
+          },
+          "pearson": {
+            "mean": 0.5711,
+            "std": 0.0239,
+            "seeds": [
+              0.58948,
+              0.56031,
+              0.58697,
+              0.52874,
+              0.58996
+            ]
+          },
+          "spearman": {
+            "mean": 0.6089,
+            "std": 0.0259,
+            "seeds": [
+              0.62042,
+              0.60171,
+              0.62901,
+              0.56159,
+              0.632
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.6821,
+            "std": 0.0099,
+            "seeds": [
+              0.66874,
+              0.67123,
+              0.69046,
+              0.69028,
+              0.68966
+            ]
+          },
+          "mse": {
+            "mean": 0.545,
+            "std": 0.0603,
+            "seeds": [
+              0.60453,
+              0.60365,
+              0.56729,
+              0.49458,
+              0.45473
+            ]
+          },
+          "rmse": {
+            "mean": 0.7371,
+            "std": 0.0414,
+            "seeds": [
+              0.77752,
+              0.77695,
+              0.75319,
+              0.70326,
+              0.67434
+            ]
+          },
+          "rm2": {
+            "mean": 0.1819,
+            "std": 0.0118,
+            "seeds": [
+              0.17186,
+              0.16927,
+              0.17881,
+              0.18782,
+              0.20166
+            ]
+          },
+          "pearson": {
+            "mean": 0.435,
+            "std": 0.0149,
+            "seeds": [
+              0.41894,
+              0.42453,
+              0.42923,
+              0.44127,
+              0.46087
+            ]
+          },
+          "spearman": {
+            "mean": 0.4831,
+            "std": 0.0213,
+            "seeds": [
+              0.45208,
+              0.46275,
+              0.50281,
+              0.49714,
+              0.50065
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.7481,
+            "std": 0.0104,
+            "seeds": [
+              0.75376,
+              0.7406,
+              0.73969,
+              0.74045,
+              0.76618
+            ]
+          },
+          "mse": {
+            "mean": 0.432,
+            "std": 0.0503,
+            "seeds": [
+              0.44285,
+              0.49708,
+              0.46528,
+              0.4022,
+              0.35275
+            ]
+          },
+          "rmse": {
+            "mean": 0.6561,
+            "std": 0.0387,
+            "seeds": [
+              0.66547,
+              0.70504,
+              0.68212,
+              0.63419,
+              0.59393
+            ]
+          },
+          "rm2": {
+            "mean": 0.3328,
+            "std": 0.0218,
+            "seeds": [
+              0.36369,
+              0.31059,
+              0.31618,
+              0.31889,
+              0.35442
+            ]
+          },
+          "pearson": {
+            "mean": 0.6258,
+            "std": 0.0238,
+            "seeds": [
+              0.65393,
+              0.6004,
+              0.59658,
+              0.62928,
+              0.64892
+            ]
+          },
+          "spearman": {
+            "mean": 0.6297,
+            "std": 0.0228,
+            "seeds": [
+              0.64643,
+              0.61639,
+              0.60949,
+              0.60986,
+              0.66629
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.7586,
+            "std": 0.0116,
+            "seeds": [
+              0.76338,
+              0.75157,
+              0.75515,
+              0.74447,
+              0.77826
+            ]
+          },
+          "mse": {
+            "mean": 0.4045,
+            "std": 0.0465,
+            "seeds": [
+              0.41496,
+              0.46009,
+              0.43953,
+              0.379,
+              0.32887
+            ]
+          },
+          "rmse": {
+            "mean": 0.6349,
+            "std": 0.0372,
+            "seeds": [
+              0.64418,
+              0.6783,
+              0.66297,
+              0.61563,
+              0.57347
+            ]
+          },
+          "rm2": {
+            "mean": 0.3874,
+            "std": 0.0322,
+            "seeds": [
+              0.42296,
+              0.36228,
+              0.34459,
+              0.38195,
+              0.42498
+            ]
+          },
+          "pearson": {
+            "mean": 0.6417,
+            "std": 0.0195,
+            "seeds": [
+              0.66853,
+              0.62299,
+              0.62185,
+              0.63418,
+              0.66118
+            ]
+          },
+          "spearman": {
+            "mean": 0.6584,
+            "std": 0.0249,
+            "seeds": [
+              0.66963,
+              0.64778,
+              0.6559,
+              0.62155,
+              0.69712
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.7581,
+            "std": 0.01,
+            "seeds": [
+              0.7645,
+              0.75638,
+              0.76777,
+              0.73948,
+              0.76254
+            ]
+          },
+          "mse": {
+            "mean": 0.3991,
+            "std": 0.0341,
+            "seeds": [
+              0.41512,
+              0.4529,
+              0.39646,
+              0.37953,
+              0.35144
+            ]
+          },
+          "rmse": {
+            "mean": 0.6312,
+            "std": 0.0269,
+            "seeds": [
+              0.6443,
+              0.67298,
+              0.62965,
+              0.61606,
+              0.59282
+            ]
+          },
+          "rm2": {
+            "mean": 0.3896,
+            "std": 0.0236,
+            "seeds": [
+              0.42834,
+              0.35655,
+              0.39875,
+              0.38298,
+              0.38152
+            ]
+          },
+          "pearson": {
+            "mean": 0.6472,
+            "std": 0.0157,
+            "seeds": [
+              0.66719,
+              0.63275,
+              0.66502,
+              0.63166,
+              0.6395
+            ]
+          },
+          "spearman": {
+            "mean": 0.6568,
+            "std": 0.025,
+            "seeds": [
+              0.6701,
+              0.65936,
+              0.68276,
+              0.60958,
+              0.66234
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.7623,
+            "std": 0.01,
+            "seeds": [
+              0.76477,
+              0.75343,
+              0.76072,
+              0.75229,
+              0.78008
+            ]
+          },
+          "mse": {
+            "mean": 0.3957,
+            "std": 0.0499,
+            "seeds": [
+              0.40691,
+              0.46037,
+              0.42993,
+              0.36214,
+              0.31932
+            ]
+          },
+          "rmse": {
+            "mean": 0.6278,
+            "std": 0.0402,
+            "seeds": [
+              0.6379,
+              0.67851,
+              0.65569,
+              0.60178,
+              0.56508
+            ]
+          },
+          "rm2": {
+            "mean": 0.4068,
+            "std": 0.0348,
+            "seeds": [
+              0.44875,
+              0.38692,
+              0.35084,
+              0.41343,
+              0.43401
+            ]
+          },
+          "pearson": {
+            "mean": 0.6506,
+            "std": 0.0194,
+            "seeds": [
+              0.67387,
+              0.62298,
+              0.63911,
+              0.64579,
+              0.67131
+            ]
+          },
+          "spearman": {
+            "mean": 0.6644,
+            "std": 0.0218,
+            "seeds": [
+              0.67108,
+              0.6467,
+              0.66489,
+              0.63825,
+              0.70106
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.027,
+        "DeepDTA_1DCNN": 0.2619,
+        "DrugTarget_ResMLP": 0.5401,
+        "CatBoost": 0.0308,
+        "LightGBM": 0.0541,
+        "XGBoost": 0.0411,
+        "TabICL2": 0.0451
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.904,
+        "std_empirical_coverage": 0.0164,
+        "mean_interval_width": 2.0934
+      },
+      "op16_shuffled_null": {
+        "ci": 0.5005,
+        "rmse": 0.8353,
+        "pearson": -0.0017
+      },
+      "elapsed_sec": 2909.8
+    },
+    "KIBA__cold_target": {
+      "dataset": "KIBA",
+      "regime": "cold_target",
+      "y_unit": "KIBA",
+      "n_pairs": 117657,
+      "zero_overlap_verified": true,
+      "arms": {
+        "KronRLS": {
+          "ci": {
+            "mean": 0.6156,
+            "std": 0.0269,
+            "seeds": [
+              0.63882,
+              0.6121,
+              0.5823,
+              0.65284,
+              0.59172
+            ]
+          },
+          "mse": {
+            "mean": 0.6785,
+            "std": 0.0752,
+            "seeds": [
+              0.77435,
+              0.65294,
+              0.55018,
+              0.69601,
+              0.7192
+            ]
+          },
+          "rmse": {
+            "mean": 0.8224,
+            "std": 0.0465,
+            "seeds": [
+              0.87997,
+              0.80805,
+              0.74174,
+              0.83427,
+              0.84806
+            ]
+          },
+          "rm2": {
+            "mean": 0.0688,
+            "std": 0.0092,
+            "seeds": [
+              0.08449,
+              0.06819,
+              0.06316,
+              0.07108,
+              0.05715
+            ]
+          },
+          "pearson": {
+            "mean": 0.2654,
+            "std": 0.018,
+            "seeds": [
+              0.2918,
+              0.27089,
+              0.25145,
+              0.27265,
+              0.24006
+            ]
+          },
+          "spearman": {
+            "mean": 0.3194,
+            "std": 0.07,
+            "seeds": [
+              0.38124,
+              0.31288,
+              0.228,
+              0.41365,
+              0.26102
+            ]
+          }
+        },
+        "DeepDTA_1DCNN": {
+          "ci": {
+            "mean": 0.7294,
+            "std": 0.0133,
+            "seeds": [
+              0.7473,
+              0.73137,
+              0.70616,
+              0.73387,
+              0.72845
+            ]
+          },
+          "mse": {
+            "mean": 0.4201,
+            "std": 0.0429,
+            "seeds": [
+              0.46196,
+              0.39335,
+              0.3484,
+              0.45137,
+              0.44519
+            ]
+          },
+          "rmse": {
+            "mean": 0.6472,
+            "std": 0.0338,
+            "seeds": [
+              0.67968,
+              0.62718,
+              0.59025,
+              0.67184,
+              0.66723
+            ]
+          },
+          "rm2": {
+            "mean": 0.418,
+            "std": 0.0229,
+            "seeds": [
+              0.45382,
+              0.43353,
+              0.38898,
+              0.40596,
+              0.40755
+            ]
+          },
+          "pearson": {
+            "mean": 0.6521,
+            "std": 0.0151,
+            "seeds": [
+              0.67393,
+              0.6655,
+              0.63653,
+              0.63768,
+              0.6469
+            ]
+          },
+          "spearman": {
+            "mean": 0.5919,
+            "std": 0.031,
+            "seeds": [
+              0.63262,
+              0.5999,
+              0.53648,
+              0.59627,
+              0.59437
+            ]
+          }
+        },
+        "RandomForest": {
+          "ci": {
+            "mean": 0.6803,
+            "std": 0.0279,
+            "seeds": [
+              0.72113,
+              0.68089,
+              0.66545,
+              0.6958,
+              0.63836
+            ]
+          },
+          "mse": {
+            "mean": 0.516,
+            "std": 0.056,
+            "seeds": [
+              0.55374,
+              0.48446,
+              0.42832,
+              0.52331,
+              0.59034
+            ]
+          },
+          "rmse": {
+            "mean": 0.7173,
+            "std": 0.0394,
+            "seeds": [
+              0.74413,
+              0.69603,
+              0.65446,
+              0.7234,
+              0.76834
+            ]
+          },
+          "rm2": {
+            "mean": 0.2652,
+            "std": 0.0329,
+            "seeds": [
+              0.30853,
+              0.28143,
+              0.24724,
+              0.27657,
+              0.21214
+            ]
+          },
+          "pearson": {
+            "mean": 0.566,
+            "std": 0.0454,
+            "seeds": [
+              0.62116,
+              0.59102,
+              0.5397,
+              0.58654,
+              0.49173
+            ]
+          },
+          "spearman": {
+            "mean": 0.4788,
+            "std": 0.069,
+            "seeds": [
+              0.58008,
+              0.48326,
+              0.43784,
+              0.51643,
+              0.37662
+            ]
+          }
+        },
+        "LightGBM": {
+          "ci": {
+            "mean": 0.7192,
+            "std": 0.0225,
+            "seeds": [
+              0.75493,
+              0.71567,
+              0.69514,
+              0.73297,
+              0.69727
+            ]
+          },
+          "mse": {
+            "mean": 0.4287,
+            "std": 0.0355,
+            "seeds": [
+              0.45322,
+              0.41068,
+              0.37234,
+              0.43159,
+              0.47546
+            ]
+          },
+          "rmse": {
+            "mean": 0.6541,
+            "std": 0.0273,
+            "seeds": [
+              0.67322,
+              0.64084,
+              0.6102,
+              0.65696,
+              0.68953
+            ]
+          },
+          "rm2": {
+            "mean": 0.3782,
+            "std": 0.0279,
+            "seeds": [
+              0.42092,
+              0.38584,
+              0.34219,
+              0.3883,
+              0.35366
+            ]
+          },
+          "pearson": {
+            "mean": 0.6504,
+            "std": 0.0318,
+            "seeds": [
+              0.69531,
+              0.66028,
+              0.60618,
+              0.66679,
+              0.62353
+            ]
+          },
+          "spearman": {
+            "mean": 0.5724,
+            "std": 0.0523,
+            "seeds": [
+              0.65661,
+              0.56635,
+              0.51331,
+              0.60085,
+              0.52492
+            ]
+          }
+        },
+        "CatBoost": {
+          "ci": {
+            "mean": 0.7105,
+            "std": 0.0229,
+            "seeds": [
+              0.7426,
+              0.71162,
+              0.67729,
+              0.72595,
+              0.69499
+            ]
+          },
+          "mse": {
+            "mean": 0.4559,
+            "std": 0.0333,
+            "seeds": [
+              0.48683,
+              0.43664,
+              0.40392,
+              0.45722,
+              0.49476
+            ]
+          },
+          "rmse": {
+            "mean": 0.6747,
+            "std": 0.0248,
+            "seeds": [
+              0.69773,
+              0.66079,
+              0.63554,
+              0.67618,
+              0.7034
+            ]
+          },
+          "rm2": {
+            "mean": 0.3384,
+            "std": 0.0302,
+            "seeds": [
+              0.3804,
+              0.3449,
+              0.29078,
+              0.35342,
+              0.32265
+            ]
+          },
+          "pearson": {
+            "mean": 0.624,
+            "std": 0.0382,
+            "seeds": [
+              0.66891,
+              0.63455,
+              0.55952,
+              0.65032,
+              0.6067
+            ]
+          },
+          "spearman": {
+            "mean": 0.5531,
+            "std": 0.0552,
+            "seeds": [
+              0.63161,
+              0.55834,
+              0.47052,
+              0.58612,
+              0.51911
+            ]
+          }
+        },
+        "XGBoost": {
+          "ci": {
+            "mean": 0.7228,
+            "std": 0.0229,
+            "seeds": [
+              0.75734,
+              0.719,
+              0.69204,
+              0.73816,
+              0.70728
+            ]
+          },
+          "mse": {
+            "mean": 0.4184,
+            "std": 0.0296,
+            "seeds": [
+              0.44007,
+              0.4003,
+              0.37172,
+              0.42467,
+              0.45532
+            ]
+          },
+          "rmse": {
+            "mean": 0.6464,
+            "std": 0.023,
+            "seeds": [
+              0.66337,
+              0.63269,
+              0.60969,
+              0.65166,
+              0.67478
+            ]
+          },
+          "rm2": {
+            "mean": 0.388,
+            "std": 0.0299,
+            "seeds": [
+              0.43442,
+              0.39427,
+              0.3454,
+              0.39727,
+              0.36876
+            ]
+          },
+          "pearson": {
+            "mean": 0.6614,
+            "std": 0.0328,
+            "seeds": [
+              0.70413,
+              0.67429,
+              0.60651,
+              0.67496,
+              0.64713
+            ]
+          },
+          "spearman": {
+            "mean": 0.5798,
+            "std": 0.0535,
+            "seeds": [
+              0.66109,
+              0.57334,
+              0.50463,
+              0.61152,
+              0.54845
+            ]
+          }
+        },
+        "TabICL2": {
+          "ci": {
+            "mean": 0.6579,
+            "std": 0.0151,
+            "seeds": [
+              0.6702,
+              0.6669,
+              0.63978,
+              0.67338,
+              0.63936
+            ]
+          },
+          "mse": {
+            "mean": 0.5733,
+            "std": 0.0631,
+            "seeds": [
+              0.65158,
+              0.53747,
+              0.47508,
+              0.57557,
+              0.62665
+            ]
+          },
+          "rmse": {
+            "mean": 0.756,
+            "std": 0.0421,
+            "seeds": [
+              0.80721,
+              0.73313,
+              0.68926,
+              0.75867,
+              0.79161
+            ]
+          },
+          "rm2": {
+            "mean": 0.2074,
+            "std": 0.0258,
+            "seeds": [
+              0.22812,
+              0.22793,
+              0.1813,
+              0.22878,
+              0.17073
+            ]
+          },
+          "pearson": {
+            "mean": 0.4653,
+            "std": 0.0208,
+            "seeds": [
+              0.47985,
+              0.48314,
+              0.43688,
+              0.48378,
+              0.44306
+            ]
+          },
+          "spearman": {
+            "mean": 0.4234,
+            "std": 0.0372,
+            "seeds": [
+              0.45502,
+              0.44933,
+              0.37675,
+              0.45696,
+              0.37917
+            ]
+          }
+        },
+        "DrugTarget_ResMLP": {
+          "ci": {
+            "mean": 0.7368,
+            "std": 0.0202,
+            "seeds": [
+              0.76534,
+              0.74534,
+              0.72041,
+              0.74479,
+              0.70808
+            ]
+          },
+          "mse": {
+            "mean": 0.4045,
+            "std": 0.0433,
+            "seeds": [
+              0.42358,
+              0.38642,
+              0.33038,
+              0.42513,
+              0.45724
+            ]
+          },
+          "rmse": {
+            "mean": 0.6351,
+            "std": 0.0348,
+            "seeds": [
+              0.65083,
+              0.62163,
+              0.57479,
+              0.65202,
+              0.6762
+            ]
+          },
+          "rm2": {
+            "mean": 0.4112,
+            "std": 0.0265,
+            "seeds": [
+              0.4587,
+              0.41649,
+              0.3913,
+              0.40677,
+              0.38294
+            ]
+          },
+          "pearson": {
+            "mean": 0.6842,
+            "std": 0.0207,
+            "seeds": [
+              0.71797,
+              0.68731,
+              0.67383,
+              0.6873,
+              0.65448
+            ]
+          },
+          "spearman": {
+            "mean": 0.6099,
+            "std": 0.0445,
+            "seeds": [
+              0.67369,
+              0.63408,
+              0.57223,
+              0.62031,
+              0.54894
+            ]
+          }
+        },
+        "Abl_NoProteinLM": {
+          "ci": {
+            "mean": 0.7262,
+            "std": 0.0217,
+            "seeds": [
+              0.76373,
+              0.72151,
+              0.72168,
+              0.72755,
+              0.69634
+            ]
+          },
+          "mse": {
+            "mean": 0.408,
+            "std": 0.0486,
+            "seeds": [
+              0.4312,
+              0.38603,
+              0.32844,
+              0.42026,
+              0.47382
+            ]
+          },
+          "rmse": {
+            "mean": 0.6375,
+            "std": 0.0387,
+            "seeds": [
+              0.65666,
+              0.62131,
+              0.5731,
+              0.64828,
+              0.68835
+            ]
+          },
+          "rm2": {
+            "mean": 0.4294,
+            "std": 0.0273,
+            "seeds": [
+              0.45692,
+              0.4465,
+              0.43668,
+              0.4286,
+              0.37817
+            ]
+          },
+          "pearson": {
+            "mean": 0.6682,
+            "std": 0.03,
+            "seeds": [
+              0.70829,
+              0.67414,
+              0.66294,
+              0.67942,
+              0.61608
+            ]
+          },
+          "spearman": {
+            "mean": 0.5858,
+            "std": 0.0501,
+            "seeds": [
+              0.67378,
+              0.57795,
+              0.57209,
+              0.58682,
+              0.51837
+            ]
+          }
+        },
+        "Abl_NoChemLM": {
+          "ci": {
+            "mean": 0.7419,
+            "std": 0.0223,
+            "seeds": [
+              0.77019,
+              0.7502,
+              0.7204,
+              0.75721,
+              0.71146
+            ]
+          },
+          "mse": {
+            "mean": 0.3813,
+            "std": 0.0401,
+            "seeds": [
+              0.41045,
+              0.36748,
+              0.31372,
+              0.38466,
+              0.43034
+            ]
+          },
+          "rmse": {
+            "mean": 0.6166,
+            "std": 0.033,
+            "seeds": [
+              0.64066,
+              0.6062,
+              0.56011,
+              0.62021,
+              0.65601
+            ]
+          },
+          "rm2": {
+            "mean": 0.4567,
+            "std": 0.0186,
+            "seeds": [
+              0.46972,
+              0.45849,
+              0.45012,
+              0.47974,
+              0.42535
+            ]
+          },
+          "pearson": {
+            "mean": 0.6973,
+            "std": 0.0212,
+            "seeds": [
+              0.72928,
+              0.69879,
+              0.68055,
+              0.70901,
+              0.66885
+            ]
+          },
+          "spearman": {
+            "mean": 0.6229,
+            "std": 0.0503,
+            "seeds": [
+              0.68718,
+              0.64801,
+              0.57114,
+              0.65127,
+              0.55671
+            ]
+          }
+        },
+        "BW_DTI_PRISM": {
+          "ci": {
+            "mean": 0.7505,
+            "std": 0.0166,
+            "seeds": [
+              0.77323,
+              0.75629,
+              0.73023,
+              0.76025,
+              0.73234
+            ]
+          },
+          "mse": {
+            "mean": 0.3745,
+            "std": 0.0422,
+            "seeds": [
+              0.41726,
+              0.35574,
+              0.30331,
+              0.38202,
+              0.41424
+            ]
+          },
+          "rmse": {
+            "mean": 0.611,
+            "std": 0.0352,
+            "seeds": [
+              0.64596,
+              0.59644,
+              0.55074,
+              0.61808,
+              0.64362
+            ]
+          },
+          "rm2": {
+            "mean": 0.4622,
+            "std": 0.0185,
+            "seeds": [
+              0.46337,
+              0.46463,
+              0.46741,
+              0.4864,
+              0.42926
+            ]
+          },
+          "pearson": {
+            "mean": 0.7048,
+            "std": 0.0127,
+            "seeds": [
+              0.72105,
+              0.71045,
+              0.69365,
+              0.71214,
+              0.68647
+            ]
+          },
+          "spearman": {
+            "mean": 0.6402,
+            "std": 0.0358,
+            "seeds": [
+              0.6906,
+              0.65815,
+              0.59553,
+              0.65342,
+              0.60335
+            ]
+          }
+        }
+      },
+      "mean_weights": {
+        "KronRLS": 0.0144,
+        "DeepDTA_1DCNN": 0.3624,
+        "DrugTarget_ResMLP": 0.3925,
+        "CatBoost": 0.0287,
+        "LightGBM": 0.1572,
+        "XGBoost": 0.0179,
+        "TabICL2": 0.027
+      },
+      "conformal_90": {
+        "nominal": 0.9,
+        "mean_empirical_coverage": 0.8766,
+        "std_empirical_coverage": 0.0195,
+        "mean_interval_width": 1.6463
+      },
+      "op16_shuffled_null": {
+        "ci": 0.4954,
+        "rmse": 0.8737,
+        "pearson": -0.0173
+      },
+      "elapsed_sec": 3161.8
+    }
+  }
+}

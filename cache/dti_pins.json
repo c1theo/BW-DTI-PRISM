@@ -1,0 +1,109 @@
+{
+  "DAVIS": {
+    "tdc_name": "DAVIS",
+    "source_loader": "deepdta_davis",
+    "y_unit": "pKd",
+    "log_converted": true,
+    "n_pairs": 25772,
+    "n_unique_drugs": 68,
+    "n_unique_scaffolds": 68,
+    "n_unique_targets": 379,
+    "y_mean": 5.396,
+    "y_std": 0.8071,
+    "raw_files": {
+      "davis_ligands_can.txt": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/ligands_can.txt",
+        "bytes": 5306,
+        "sha256": "141094d99510a52091d2ea1b05be7c1f66b2c5fcaeeeb261eaf4cbf2128bde6d"
+      },
+      "davis_proteins.txt": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/proteins.txt",
+        "bytes": 355211,
+        "sha256": "187cedeee10cd3b58af915a2861a5ed0c4ff42a2d728f4dea5e0b47e3d75b291"
+      },
+      "davis_Y.pkl": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/davis/Y",
+        "bytes": 240605,
+        "sha256": "9855c4f234ec6dd18295b0e0cd6ee54214cafa908c6eb1d447b47d454fc0294a"
+      }
+    },
+    "clean_csv": {
+      "file": "davis_clean.csv",
+      "bytes": 22244593,
+      "sha256": "448220a70211d422dfab03405ec165bae1a367b3ae3033ecaa8598e6769423d0"
+    },
+    "splits_npz": {
+      "file": "davis_splits.npz",
+      "bytes": 610464,
+      "sha256": "db948c65c166811068aa236fcf8549d96f559eb85b6888391813bee30959f833"
+    }
+  },
+  "KIBA": {
+    "tdc_name": "KIBA",
+    "source_loader": "deepdta_kiba",
+    "y_unit": "KIBA",
+    "log_converted": false,
+    "n_pairs": 117657,
+    "n_unique_drugs": 2068,
+    "n_unique_scaffolds": 1201,
+    "n_unique_targets": 229,
+    "y_mean": 11.7214,
+    "y_std": 0.8344,
+    "raw_files": {
+      "kiba_ligands_can.txt": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/ligands_can.txt",
+        "bytes": 165908,
+        "sha256": "a95797abaf31b17bd2471dbf3e3476f588d5a79797903cc156528f66e55c963b"
+      },
+      "kiba_proteins.txt": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/proteins.txt",
+        "bytes": 170137,
+        "sha256": "2ba9dbc2959d88b0740aaf28828c4c611c2dbd1c2019547eb2ec1c3daa192604"
+      },
+      "kiba_Y.pkl": {
+        "source": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/Y",
+        "bytes": 3867510,
+        "sha256": "53857b84218ba3d60293c70ab79e2abd83d615d06218c73c150f6dfb4c7134a6"
+      }
+    },
+    "clean_csv": {
+      "file": "kiba_clean.csv",
+      "bytes": 97744882,
+      "sha256": "84844c131b58370ac530659fd8300d099368466b961d50ba2dd0e38dd6c52acb"
+    },
+    "splits_npz": {
+      "file": "kiba_splits.npz",
+      "bytes": 3108856,
+      "sha256": "bd1ba18582b16d425d14297a495a60bf490efb4cfbcd55dca5ac3542f9a8c92d"
+    }
+  },
+  "BindingDB_Kd": {
+    "tdc_name": "BindingDB_Kd",
+    "source_loader": "hf_bindingdb_kd",
+    "y_unit": "pKd",
+    "log_converted": true,
+    "n_pairs": 33162,
+    "n_unique_drugs": 16472,
+    "n_unique_scaffolds": 7660,
+    "n_unique_targets": 1500,
+    "y_mean": 6.6978,
+    "y_std": 1.5847,
+    "raw_files": {
+      "bindingdb_kd.csv": {
+        "source": "https://huggingface.co/datasets/amirhallaji/bindingdb_kd/resolve/main/bindingdb_kd.csv",
+        "bytes": 45199824,
+        "sha256": "3483bb21f0577a4c88dac4a27c8fd9306794b15630bc93a5a3c5975bc2176573"
+      }
+    },
+    "clean_csv": {
+      "file": "bindingdb_kd_clean.csv",
+      "bytes": 25735014,
+      "sha256": "5a39960010b826d524f5e7d2a456cbc4c9fcee279aff492ef2817305f742e642"
+    },
+    "splits_npz": {
+      "file": "bindingdb_kd_splits.npz",
+      "bytes": 821183,
+      "sha256": "da805dedfcbec5be494d6ece526bd4f295c1dba25ed0fc27f05745a76ad11c79"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+catboost_info/
+data/
+cache/*.npz
+cache/*.txt
+cache/*.json
+!cache/dti_pins.json

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use BW-DTI-PRISM in your research, please cite this work."
+title: "BW-DTI-PRISM: Commercial-Permissive Dual-Modality Protein-Ligand Binding Affinity Prediction and Distribution-Free Conformal Screening Across Official TDC DAVIS, KIBA, and BindingDB_Kd Cold-Entity Benchmarks"
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd
+date-released: "2026-12-27"
+license: MIT
+url: "https://bespokeworks.ai"
+repository-code: "https://github.com/c1theo/BW-DTI-PRISM"
